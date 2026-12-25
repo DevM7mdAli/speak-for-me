@@ -15,7 +15,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const doc = findLegalDocument(slug);
   if (!doc) return {};
-  return { title: doc.title, description: doc.summary };
+  return {
+    title: doc.title,
+    description: doc.summary,
+    alternates: { canonical: `/legal/${slug}/` },
+  };
 }
 
 const formatDate = (iso: string) =>
@@ -31,7 +35,7 @@ export default async function LegalPage({ params }: PageProps) {
   if (!doc) notFound();
 
   return (
-    <article className="mx-auto max-w-3xl px-6 py-16 lg:py-24">
+    <article className="mx-auto max-w-7xl px-5 py-16 sm:px-10 lg:py-24 *:max-w-3xl">
       <header className="flex flex-col gap-4 border-b border-hairline pb-10">
         <h1 className="text-h1 font-bold">{doc.title}</h1>
         <p className="text-lead text-muted">{doc.summary}</p>

@@ -75,6 +75,7 @@ const PRIVACY: LegalDocument = {
       body: [
         'The app and this website are separate, and it would be misleading to let the paragraph above stand for both.',
         'This website uses Cloudflare Web Analytics to count page views. It sets no cookies, does not fingerprint your browser or device, does not track you across other sites, and does not build a profile. It has no connection to the app: nothing a patient taps at a bedside is visible here, because the app never sends anything anywhere.',
+        'The phrases on the home page are spoken by your browser. It uses a voice on your device when there is one. If there is not, some browsers fetch the voice from their maker, which means that maker receives the phrase you tapped.',
       ],
     },
     {

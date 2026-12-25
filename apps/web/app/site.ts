@@ -18,5 +18,13 @@ export const SITE_URL = (
 
 export const SITE_NAME = 'Speak For Me';
 
-export const SITE_DESCRIPTION =
-  'A bilingual English and Arabic communication aid for intubated, ventilated and post-surgical patients. One tap speaks the phrase aloud and shows it on screen. Works offline, with no account and no network.';
+export const SOURCE_URL = 'https://github.com/DevM7mdAli/speak-for-me';
+
+/**
+ * Fill these in when each listing is live. The page says "coming to" the
+ * stores while both are null, and shows a download link for each one set.
+ */
+export const STORE_LINKS: { ios: string | null; android: string | null } = {
+  ios: null,
+  android: null,
+};

@@ -1,6 +1,6 @@
 import { findLegalDocument, legalDocuments } from '@speak-for-me/content';
 
-import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from '../../og';
+import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from '../../../og';
 
 export const alt = 'Speak For Me legal documentation';
 // Prerendered at build time: `output: 'export'` cannot serve a

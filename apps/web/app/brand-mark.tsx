@@ -11,10 +11,13 @@ export function BrandMark({
   className,
   size,
   rounded = true,
+  decorative = false,
 }: {
   className?: string;
   size?: number;
   rounded?: boolean;
+  /** Beside the app's written name, where announcing it would repeat it. */
+  decorative?: boolean;
 }) {
   return (
     <svg
@@ -22,8 +25,7 @@ export function BrandMark({
       width={size}
       height={size}
       className={className}
-      role="img"
-      aria-label="Speak For Me"
+      {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': 'Speak For Me' })}
     >
       <rect width="1024" height="1024" rx={rounded ? 224 : 0} fill={mark.ground} />
       <path fill={mark.bubbleColor} d={mark.bubble} />

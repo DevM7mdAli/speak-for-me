@@ -155,10 +155,8 @@ export function renderOgImage({ en, ar, eyebrow, title, subtitle }: OgOptions) {
             color: MUTED,
           }}
         >
-          <div style={{ display: 'flex' }}>Bilingual · Offline · No account</div>
-          <div style={{ display: 'flex', color: 'rgba(255,255,255,0.3)' }}>—</div>
           {/* The claim boundary travels with the link, not just the page. */}
-          <div style={{ display: 'flex' }}>Not a nurse-call system</div>
+          <div style={{ display: 'flex' }}>Free, no account. Not a nurse-call system.</div>
         </div>
       </div>
     ),

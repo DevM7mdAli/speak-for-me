@@ -25,16 +25,13 @@
   --color-on-primary: #ffffff;
   --color-danger: #c83331;
   --color-on-danger: #ffffff;
-  /* The icon's dot. Warmer than the UI danger red, and used as an accent
+  /* Warmer than the UI danger red, and used as an accent
      rather than only as a warning. */
   --color-accent: #d9433d;
 
-  /* Brand — taken from the app icon rather than the UI tokens. The mark
-     is a white speech bubble with a voice waveform and a coral dot on a
-     deep teal ground, so those are the page's two colours. The mint in
-     the app's dark theme is a legibility token for a bedside screen, not
-     an identity, and using it as the dominant colour read as unrelated
-     to the product. */
+  /* Brand — the icon's deep teal ground, with a coral accent for the page's
+     urgent phrases. The mint of the icon's sound waves is a detail of the
+     mark; as the dominant colour here it read as unrelated to the product. */
   --color-brand: #006c67;
   --color-coral: #e45a55;
 

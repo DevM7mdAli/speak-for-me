@@ -41,6 +41,20 @@ export const dark = {
 /** Matches the app's `--radius-control` and `--radius-dialog`. */
 export const radius = { control: '16px', dialog: '24px' } as const;
 
+/**
+ * The mark: a message, said out loud. A speech bubble with sound leaving it.
+ * Drawn on a 1024 square; the same geometry as
+ * `apps/mobile/assets/brand/app-icon-v3.svg`.
+ */
+export const mark = {
+  ground: light.primary,
+  bubble: 'M392 300A212 212 0 0 1 392 724H224A44 44 0 0 1 180 680V512A212 212 0 0 1 392 300Z',
+  waves: ['M611.2 314.6A295.0 295.0 0 0 1 611.2 709.4', 'M697.4 237.0A411.0 411.0 0 0 1 697.4 787.0'],
+  waveWidth: 66,
+  bubbleColor: '#ffffff',
+  waveColor: dark.primary,
+} as const;
+
 /** The app ships Tajawal because it covers Arabic and Latin in one family. */
 export const fontFamily = 'Tajawal';
 

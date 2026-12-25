@@ -24,9 +24,9 @@ export interface Capability {
 
 export const capabilities: Capability[] = [
   {
-    title: 'Works with no network, no account, no setup',
+    title: 'Works with no network and no account',
     body:
-      'Everything is on the device: the phrases, the voices, the database. There is nothing to log into and nothing to configure before a patient can use it. A hospital Wi-Fi outage changes nothing.',
+      'The phrases and the database are on the device, and there is nothing to log into. Speech comes from the voices installed on it. On Android, download the voices once, before the bedside, and a hospital Wi-Fi outage changes nothing.',
   },
   {
     title: 'The screen says it too',

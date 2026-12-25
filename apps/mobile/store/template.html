@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  One listing image. build.mjs fills the double-brace slots from copy.json and
+  layout.json and takes a screenshot at the exact store size.
+  The capture is only ever scaled and cropped; nothing is drawn over it.
+-->
+<html lang="{{lang}}" dir="{{dir}}">
+  <meta charset="utf-8" />
+  <style>
+    {{fonts}}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      position: relative;
+      width: {{width}}px;
+      height: {{height}}px;
+      overflow: hidden;
+      background: {{ground}};
+      color: {{ink}};
+      font-family: Tajawal;
+      font-synthesis: none;
+    }
+    #text { position: absolute; {{textBox}} }
+    .line { display: block; width: max-content; }
+    #headline { font-weight: 700; {{headline}} }
+    #support { font-weight: 500; {{support}} }
+    #panel { position: absolute; overflow: hidden; {{panel}} {{field}} }
+    #clip { position: absolute; inset: 0; overflow: hidden; {{clip}} }
+    #panel img { position: absolute; display: block; max-width: none; {{image}} }
+    /* Drawn on top so the hairline never shifts the capture's pixels. */
+    #edge { position: absolute; {{panel}} {{edge}} }
+  </style>
+  <body>
+    <div id="panel"><div id="clip"><img id="capture" alt="" src="{{src}}" /></div></div>
+    <div id="edge"></div>
+    <div id="text">
+      <h1 id="headline">{{headlineLines}}</h1>
+      <div id="support">{{supportLines}}</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+# The root .gitignore drops every "out/" (Next.js). These images are the deliverable.
+!out/

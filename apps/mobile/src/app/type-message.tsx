@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   TextInput,
   View,
@@ -61,10 +60,9 @@ export default function TypeMessageScreen() {
     <Screen>
       <ScreenHeader title={t('type.title')} />
       <EmergencyStrip />
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
+      {/* Both platforms: Android is edge-to-edge, so its window no longer
+          shrinks for the keyboard and Speak would sit underneath it. */}
+      <KeyboardAvoidingView className="flex-1" behavior="padding">
         <ScrollView
           className="flex-1"
           contentContainerClassName="gap-4 p-4"
@@ -76,10 +74,11 @@ export default function TypeMessageScreen() {
             placeholder={t('type.placeholder')}
             placeholderTextColorClassName="accent-muted"
             multiline
+            textAlignVertical="top"
             autoFocus
             accessibilityLabel={t('a11y.textInput')}
             maxLength={MAX_UTTERANCE_CHARS}
-            className={`min-h-40 rounded-control border-2 border-border bg-surface p-4 font-tajawal ${textSizeClass('lg', textScale)} text-foreground ltr:text-left rtl:text-right high-contrast:border-[3px]`}
+            className={`min-h-40 rounded-control border-2 border-border bg-surface p-4 font-tajawal ${textSizeClass('lg', textScale)} text-foreground text-left rtl:text-right high-contrast:border-[3px]`}
           />
 
           {suggestions.length > 0 && (

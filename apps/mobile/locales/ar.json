@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "أنا صوتك",
+    "NSPhotoLibraryUsageDescription": "يتيح لمقدم الرعاية إرفاق صورة ببطاقة عبارة مخصصة."
+  },
+  "android": {
+    "app_name": "أنا صوتك"
+  }
+}

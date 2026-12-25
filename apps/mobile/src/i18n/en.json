@@ -9,7 +9,7 @@
     "myPhrases": "My phrases",
     "savedPhrases": "Favorites and recent",
     "customWords": "Custom words",
-    "speaksAloudOnly": "Speaks out loud on this phone. Does not alert staff."
+    "speaksAloudOnly": "Speaks out loud on this device. Does not alert staff."
   },
   "common": {
     "back": "Back",
@@ -50,7 +50,7 @@
     "confirmed": "Sound confirmed {{date}}",
     "needsConfirmation": "Caregiver sound check needed",
     "iosSilentModeHelp": "On iPhone, turn off Silent Mode, raise the volume, and manage voices in Settings › Accessibility › Spoken Content › Voices.",
-    "androidVoiceHelp": "Check the system text-to-speech engine, installed language data, and media volume.",
+    "androidVoiceHelp": "In the device’s text-to-speech settings, download the voice for each language, or it may only speak with internet. Then check the media volume.",
     "noVoiceForLanguage": "Install a {{language}} voice in device settings.",
     "textTooLong": "This message is too long to speak."
   },
@@ -104,7 +104,7 @@
     "language": "Language",
     "english": "English",
     "arabic": "Arabic",
-    "danger": "Danger zone",
+    "danger": "PIN and reset",
     "resetApp": "Reset app",
     "resetTitle": "Reset everything?",
     "resetBody": "This deletes all custom phrases, favorites, and settings. This cannot be undone.",
@@ -122,6 +122,7 @@
     "newPatientBody": "Custom phrases, favourites and recent history will be deleted. Device setup is kept.",
     "newPatientConfirm": "Yes, clear patient content",
     "about": "About this app",
+    "privacyPolicy": "Privacy policy",
     "notANurseCallTitle": "This is not a nurse-call system",
     "notANurseCallBody": "The red buttons speak a phrase out loud on this device. They do not alert staff, page anyone, or connect to hospital systems. Keep the patient on the ward’s own call system."
   },
@@ -155,8 +156,8 @@
     "retry": "Try again"
   },
   "speechLanguage": {
-    "title": "What the phone says out loud",
-    "follow": "Same as the screen",
+    "title": "What is said out loud",
+    "follow": "Same as screen",
     "en": "Always English",
     "ar": "Always Arabic",
     "both": "Both languages",
@@ -172,7 +173,7 @@
   },
   "backup": {
     "title": "Backup",
-    "hint": "Custom phrases live only on this phone. Export them somewhere safe — a lost or wiped device loses the patient’s own words.",
+    "hint": "Custom phrases live only on this device. Export them somewhere safe — a lost or wiped device loses the patient’s own words.",
     "export": "Export phrases",
     "import": "Import phrases",
     "exported": "Phrases exported.",
@@ -189,7 +190,7 @@
     "manualTitle": "Check these yourself — the app cannot see them:",
     "manualCharger": "Plugged in, or a charger at the bedside",
     "manualSilent": "Ringer not on silent, volume up",
-    "manualReach": "Phone within the patient’s reach and angle of view",
+    "manualReach": "Device within the patient’s reach and angle of view",
     "manualBoard": "A printed communication board available as a backup"
   }
 }

@@ -46,13 +46,17 @@ export function resolveSpeechLanguages(
 const ARABIC_SCRIPT = /[؀-ۿݐ-ݿࢠ-ࣿ]/;
 const LATIN_SCRIPT = /[A-Za-z]/;
 
+export function containsArabicScript(text: string): boolean {
+  return ARABIC_SCRIPT.test(text);
+}
+
 /**
  * Picks a voice for text the app did not author — anything the caregiver
  * or patient typed. There is no on-device translation and there must not
  * be one, so the script itself is the only honest signal.
  */
 export function detectScriptLanguage(text: string, fallback: AppLanguage): AppLanguage {
-  if (ARABIC_SCRIPT.test(text)) return 'ar';
+  if (containsArabicScript(text)) return 'ar';
   if (LATIN_SCRIPT.test(text)) return 'en';
   return fallback;
 }

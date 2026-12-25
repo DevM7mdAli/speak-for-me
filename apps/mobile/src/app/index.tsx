@@ -118,7 +118,7 @@ export default function HomeScreen() {
       >
         <View className={`flex-row items-center gap-3 ${stackedHeader ? '' : 'flex-1'}`}>
           <Image
-            source={require('../../assets/images/app-icon-v2.png')}
+            source={require('../../assets/images/app-icon-v3.png')}
             className="h-10 w-10 rounded-[8px]"
             resizeMode="contain"
             accessible={false}

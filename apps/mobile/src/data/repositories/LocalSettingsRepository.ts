@@ -1,5 +1,6 @@
 import { getDatabase } from '../database';
-import { DEFAULT_SETTINGS, type AppSettings } from '../models';
+import { firstRunSettings } from '../firstRunSettings';
+import type { AppSettings } from '../models';
 import { migrateSettings } from '../settingsMigration';
 import type { SettingsRepository } from './SettingsRepository';
 
@@ -13,12 +14,12 @@ export class LocalSettingsRepository implements SettingsRepository {
       [SETTINGS_KEY],
     );
     if (!row) {
-      return { ...DEFAULT_SETTINGS };
+      return firstRunSettings();
     }
     try {
       return migrateSettings(JSON.parse(row.value));
     } catch {
-      return { ...DEFAULT_SETTINGS };
+      return firstRunSettings();
     }
   }
 

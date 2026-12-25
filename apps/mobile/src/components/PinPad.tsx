@@ -8,6 +8,8 @@ import { useAppColors } from '@/theme/useAppColors';
 import { AppText } from './AppText';
 import { BigButton } from './BigButton';
 
+const LEFT_TO_RIGHT = { direction: 'ltr' } as const;
+
 export const PIN_LENGTH = 4;
 
 interface PinPadProps {
@@ -55,7 +57,11 @@ export function PinPad({ prompt, error, disabled = false, onComplete }: PinPadPr
         {prompt}
       </AppText>
 
-      <View className="flex-row gap-3" accessibilityLabel={`${digits.length} / ${PIN_LENGTH}`}>
+      <View
+        className="flex-row gap-3"
+        style={LEFT_TO_RIGHT}
+        accessibilityLabel={`${digits.length} / ${PIN_LENGTH}`}
+      >
         {Array.from({ length: PIN_LENGTH }).map((_, i) => (
           <View
             key={i}
@@ -70,7 +76,8 @@ export function PinPad({ prompt, error, disabled = false, onComplete }: PinPadPr
         </AppText>
       ) : null}
 
-      <View className="gap-3">
+      {/* Digits run 1-2-3 from the left in Arabic too, like every phone keypad. */}
+      <View className="gap-3" style={LEFT_TO_RIGHT}>
         {rows.map((row) => (
           <View key={row[0]} className="flex-row gap-3">
             {row.map((digit) => (

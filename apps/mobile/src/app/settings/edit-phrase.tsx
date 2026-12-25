@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Image, ScrollView, TextInput, View } from 'react-native';
+import { Image, KeyboardAvoidingView, ScrollView, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { File, Paths } from 'expo-file-system';
@@ -138,101 +138,103 @@ export default function EditPhraseScreen() {
   return (
     <Screen>
       <ScreenHeader title={id ? t('editPhrase.titleEdit') : t('editPhrase.titleNew')} />
-      <ScrollView
-        contentContainerClassName="gap-4 p-4"
-        keyboardShouldPersistTaps="handled"
-      >
-        <AppText weight="medium">{t('editPhrase.textEn')}</AppText>
-        <LayoutDirection rtl={false}>
-          <TextInput
-            value={textEn}
-            onChangeText={setTextEn}
-            accessibilityLabel={t('editPhrase.textEn')}
-            className={`${inputClassName} text-left`}
-          />
-        </LayoutDirection>
+      <KeyboardAvoidingView className="flex-1" behavior="padding">
+        <ScrollView
+          contentContainerClassName="gap-4 p-4"
+          keyboardShouldPersistTaps="handled"
+        >
+          <AppText weight="medium">{t('editPhrase.textEn')}</AppText>
+          <LayoutDirection rtl={false}>
+            <TextInput
+              value={textEn}
+              onChangeText={setTextEn}
+              accessibilityLabel={t('editPhrase.textEn')}
+              className={`${inputClassName} text-left`}
+            />
+          </LayoutDirection>
 
-        <AppText weight="medium">{t('editPhrase.textAr')}</AppText>
-        <LayoutDirection rtl>
-          <TextInput
-            value={textAr}
-            onChangeText={setTextAr}
-            accessibilityLabel={t('editPhrase.textAr')}
-            className={`${inputClassName} text-right`}
-          />
-        </LayoutDirection>
+          <AppText weight="medium">{t('editPhrase.textAr')}</AppText>
+          <LayoutDirection rtl>
+            <TextInput
+              value={textAr}
+              onChangeText={setTextAr}
+              accessibilityLabel={t('editPhrase.textAr')}
+              className={`${inputClassName} text-right`}
+            />
+          </LayoutDirection>
 
-        <AppText size="sm" muted>
-          {t('editPhrase.required')}
-        </AppText>
+          <AppText size="sm" muted>
+            {t('editPhrase.required')}
+          </AppText>
 
-        <AppText weight="medium">{t('editPhrase.photo')}</AppText>
-        {photoUri && (
-          <Image
-            source={{ uri: photoUri }}
-            className="h-30 w-30 self-start rounded-control"
-            resizeMode="cover"
-            accessibilityLabel={t('a11y.photoOfPhrase')}
-          />
-        )}
-        <View className="flex-row gap-3">
+          <AppText weight="medium">{t('editPhrase.photo')}</AppText>
+          {photoUri && (
+            <Image
+              source={{ uri: photoUri }}
+              className="h-30 w-30 self-start rounded-control"
+              resizeMode="cover"
+              accessibilityLabel={t('a11y.photoOfPhrase')}
+            />
+          )}
+          <View className="flex-row gap-3">
+            <BigButton
+              onPress={pickPhoto}
+              accessibilityLabel={photoUri ? t('editPhrase.changePhoto') : t('editPhrase.addPhoto')}
+              minSize={64}
+              className="flex-1 flex-row gap-2 px-3"
+            >
+              <MaterialCommunityIcons name="image-plus" size={26} color={colors.primary} />
+              <AppText weight="medium">
+                {photoUri ? t('editPhrase.changePhoto') : t('editPhrase.addPhoto')}
+              </AppText>
+            </BigButton>
+            {photoUri && (
+              <BigButton
+                onPress={() => setPhotoUri(undefined)}
+                accessibilityLabel={t('editPhrase.removePhoto')}
+                minSize={64}
+                className="px-3"
+              >
+                <AppText weight="medium" tone="danger">
+                  {t('editPhrase.removePhoto')}
+                </AppText>
+              </BigButton>
+            )}
+          </View>
+
+          {saveError && (
+            <AppText weight="medium" tone="danger" accessibilityLiveRegion="assertive">
+              {t('editPhrase.saveFailed')}
+            </AppText>
+          )}
+
           <BigButton
-            onPress={pickPhoto}
-            accessibilityLabel={photoUri ? t('editPhrase.changePhoto') : t('editPhrase.addPhoto')}
-            minSize={64}
-            className="flex-1 flex-row gap-2 px-3"
+            onPress={handleSave}
+            accessibilityLabel={t('common.save')}
+            disabled={!canSave}
+            tone="primary"
+            className="p-3"
           >
-            <MaterialCommunityIcons name="image-plus" size={26} color={colors.primary} />
-            <AppText weight="medium">
-              {photoUri ? t('editPhrase.changePhoto') : t('editPhrase.addPhoto')}
+            <AppText size="lg" weight="bold" tone="onPrimary">
+              {t('common.save')}
             </AppText>
           </BigButton>
-          {photoUri && (
+
+          {original && (
             <BigButton
-              onPress={() => setPhotoUri(undefined)}
-              accessibilityLabel={t('editPhrase.removePhoto')}
+              onPress={() => setConfirmDelete(true)}
+              accessibilityLabel={t('editPhrase.deletePhrase')}
+              tone="dangerOutline"
               minSize={64}
-              className="px-3"
+              className="px-4"
             >
-              <AppText weight="medium" tone="danger">
-                {t('editPhrase.removePhoto')}
+              <AppText weight="bold" tone="danger">
+                {t('editPhrase.deletePhrase')}
               </AppText>
             </BigButton>
           )}
-        </View>
-
-        {saveError && (
-          <AppText weight="medium" tone="danger" accessibilityLiveRegion="assertive">
-            {t('editPhrase.saveFailed')}
-          </AppText>
-        )}
-
-        <BigButton
-          onPress={handleSave}
-          accessibilityLabel={t('common.save')}
-          disabled={!canSave}
-          tone="primary"
-          className="p-3"
-        >
-          <AppText size="lg" weight="bold" tone="onPrimary">
-            {t('common.save')}
-          </AppText>
-        </BigButton>
-
-        {original && (
-          <BigButton
-            onPress={() => setConfirmDelete(true)}
-            accessibilityLabel={t('editPhrase.deletePhrase')}
-            tone="dangerOutline"
-            minSize={64}
-            className="px-4"
-          >
-            <AppText weight="bold" tone="danger">
-              {t('editPhrase.deletePhrase')}
-            </AppText>
-          </BigButton>
-        )}
-      </ScrollView>
+        </ScrollView>
+      </KeyboardAvoidingView>
 
       <ConfirmDialog
         visible={confirmDelete}

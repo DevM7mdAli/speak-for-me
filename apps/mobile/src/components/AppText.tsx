@@ -1,6 +1,7 @@
 import { Text, type TextProps } from 'react-native';
 
 import { useSettings } from '@/hooks/useSettings';
+import { alignmentClass, leadingClass } from './textLayout';
 
 export type AppTextSize = 'sm' | 'md' | 'lg' | 'xl' | 'display';
 type AppTextWeight = 'regular' | 'medium' | 'bold';
@@ -57,7 +58,7 @@ export function AppText({
   const { textScale } = useSettings();
   return (
     <Text
-      className={`${textSizeClass(size, textScale)} ${weights[weight]} ${tones[muted ? 'muted' : tone]} leading-[1.35] ${className ?? ''}`}
+      className={`${textSizeClass(size, textScale)} ${weights[weight]} ${tones[muted ? 'muted' : tone]} ${leadingClass(rest.children)} ${alignmentClass(className)} ${className ?? ''}`}
       {...rest}
     />
   );

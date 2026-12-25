@@ -1,8 +1,10 @@
 import { Modal, ScrollView, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 
 import { useAnnounce } from '@/hooks/useAnnounce';
+import { useSettings } from '@/hooks/useSettings';
 import { useSpeech } from '@/hooks/useSpeech';
 import { speechOverlayMode } from '@/store/speechOverlay';
 import { useSpeechStore } from '@/store/speechStore';
@@ -23,6 +25,7 @@ import { BigButton } from './BigButton';
 export function SpeechFeedbackOverlay() {
   const { t } = useTranslation();
   const colors = useAppColors();
+  const { theme } = useSettings();
   const { speakText } = useSpeech();
   const playback = useSpeechStore((state) => state.playback);
   const dismissPlayback = useSpeechStore((state) => state.dismissPlayback);
@@ -53,9 +56,11 @@ export function SpeechFeedbackOverlay() {
       onRequestClose={dismissPlayback}
       presentationStyle="fullScreen"
     >
+      {/* The red ground flips which clock colour is readable. */}
+      {onDanger && <StatusBar style={theme === 'light' ? 'light' : 'dark'} />}
       <View
         accessibilityViewIsModal
-        className={`flex-1 items-center gap-4 p-6 ${onDanger ? 'bg-danger' : 'bg-background'}`}
+        className={`flex-1 items-center gap-4 px-6 pt-safe-offset-6 pb-safe-offset-6 ${onDanger ? 'bg-danger' : 'bg-background'}`}
       >
         <MaterialCommunityIcons
           name={failed ? (emergency ? 'alert-circle' : 'volume-off') : 'volume-high'}

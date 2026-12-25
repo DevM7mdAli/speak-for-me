@@ -4,7 +4,7 @@ import type { LegalDocument } from './types';
  * Legal copy for the marketing site.
  *
  * Written from what the application actually does, verified against the
- * source rather than assumed: no account, no network requests, no
+ * source rather than assumed: no account, no server of ours, no
  * analytics, and a SQLite database that never leaves the device. Every
  * document is marked `needsReview` — this is accurate, plain-language
  * drafting, not legal advice, and it needs a lawyer before publication.
@@ -59,15 +59,15 @@ const PRIVACY: LegalDocument = {
   slug: 'privacy',
   title: 'Privacy policy',
   summary:
-    'Speak For Me has no account, makes no network requests, and stores everything on the device.',
-  updated: '2026-08-29',
+    'Speak For Me has no account, sends us nothing, and stores everything on the device.',
+  updated: '2026-12-25',
   needsReview: true,
   sections: [
     {
       heading: 'What the app collects',
       body: [
         'Nothing. Speak For Me has no sign-up, no login, no account, and no server. The app sends no analytics, crash reports, telemetry, or usage statistics anywhere.',
-        'Typed messages, spoken phrases, custom phrases and photos never leave the device they were created on.',
+        'The app does not send typed messages, spoken phrases, custom phrases or photos anywhere. One thing outside the app can: on some phones the operating system’s own speech engine uses the internet to speak a phrase. The Speech section below explains when, and how to prevent it.',
       ],
     },
     {
@@ -75,6 +75,7 @@ const PRIVACY: LegalDocument = {
       body: [
         'The app and this website are separate, and it would be misleading to let the paragraph above stand for both.',
         'This website uses Cloudflare Web Analytics to count page views. It sets no cookies, does not fingerprint your browser or device, does not track you across other sites, and does not build a profile. It has no connection to the app: nothing a patient taps at a bedside is visible here, because the app never sends anything anywhere.',
+        'The phrases on the home page are spoken by your browser. It uses a voice on your device when there is one. If there is not, some browsers fetch the voice from their maker, which means that maker receives the phrase you tapped.',
       ],
     },
     {
@@ -101,6 +102,7 @@ const PRIVACY: LegalDocument = {
       body: [
         'Spoken output uses the text-to-speech engine built into the operating system. The phrase is handed to the device’s own voice.',
         'Some platform voices are downloaded and run entirely on the device; others may be processed by the operating system vendor. That behaviour belongs to Apple or Google, not to this app, and is governed by their privacy terms and the device’s own settings.',
+        'On Android in particular, if the voice for a language has not been downloaded, the speech engine may send the phrase to its provider to be spoken. Downloading the voice for each language in the device’s text-to-speech settings lets the engine speak on the device, which also means it works without internet.',
       ],
     },
     {
@@ -120,7 +122,7 @@ const PRIVACY: LegalDocument = {
     {
       heading: 'Children and vulnerable users',
       body: [
-        'The app is designed for use by patients who may be seriously ill, sedated, or unable to consent in the moment. Because it collects nothing and transmits nothing, using it creates no personal data outside the device itself.',
+        'The app is designed for use by patients who may be seriously ill, sedated, or unable to consent in the moment. The app itself collects nothing and transmits nothing. A phrase can leave the device in only two ways: through the phone’s own speech engine, as described under Speech, or in a backup a caregiver chooses to export.',
       ],
     },
   ],

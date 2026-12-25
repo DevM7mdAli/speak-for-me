@@ -1,73 +1,59 @@
 @import 'tailwindcss';
 
 /*
- * Colours are the mobile app's own, from apps/mobile/src/global.css — the
- * teal a nurse sees on the bedside phone is the teal on this page. The
- * page uses the app's *dark* tokens for its opening and its light tokens
- * below, because that tonal shift is the product: a darkened bay at 3am,
- * a bright ward by day.
+ * Colours are the mobile app's own light theme, from
+ * apps/mobile/src/global.css. The page is the app's surface at a larger
+ * size, so red means here what it means there: an emergency, or a limit.
  */
 @theme {
-  /* One family, matching the app. Tajawal carries Arabic and Latin, which
-     is why the app chose it and why the page needs it for the bilingual
-     phrases to set correctly. */
+  /* One family, matching the app: Tajawal carries Arabic and Latin. */
   --font-sans: var(--font-tajawal), ui-sans-serif, system-ui, sans-serif;
 
-  /* Light — the app's light theme. */
   --color-ground: #f2f6f5;
   --color-surface: #ffffff;
   --color-sunken: #e6efec;
   --color-border: #afc6c0;
-  --color-hairline: #d3e0dc;
+  --color-hairline: #cfddd8;
   --color-ink: #102a27;
   --color-muted: #4b6560;
   --color-primary: #006c67;
   --color-on-primary: #ffffff;
   --color-danger: #c83331;
   --color-on-danger: #ffffff;
-  /* The icon's dot. Warmer than the UI danger red, and used as an accent
-     rather than only as a warning. */
-  --color-accent: #d9433d;
+  /* The app's tile border and icon: its accent, and that accent softened. */
+  --color-tile: #a6d0cd;
+  --color-tile-icon: #007e79;
 
-  /* Brand — taken from the app icon rather than the UI tokens. The mark
-     is a white speech bubble with a voice waveform and a coral dot on a
-     deep teal ground, so those are the page's two colours. The mint in
-     the app's dark theme is a legibility token for a bedside screen, not
-     an identity, and using it as the dominant colour read as unrelated
-     to the product. */
-  --color-brand: #006c67;
-  --color-coral: #e45a55;
-
-  /* Deep enough to carry white display type comfortably, still
-     unmistakably the icon's teal. */
+  /* The icon's teal, deepened to carry white text. */
   --color-night: #00423f;
-  --color-night-surface: #005550;
-  --color-night-hairline: #1a6560;
-  --color-night-ink: #ffffff;
-  --color-night-muted: #a8ccc8;
-  --color-night-primary: #ffffff;
-  --color-night-danger: #ff8f8a;
 
   --radius-control: 16px;
-  --radius-dialog: 24px;
 
-  --text-micro: 0.8125rem;
-  --text-small: 0.9375rem;
-  --text-base: 1.0625rem;
-  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  --text-h2: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
-  --text-h1: clamp(2.25rem, 1.4rem + 3.2vw, 4rem);
-  /* The hero phrase. Deliberately larger than anything else on the page —
-     it is a reproduction of the app's full-screen fallback, which exists
-     to be read from across a room. */
-  --text-phrase: clamp(2.25rem, 0.9rem + 4.4vw, 5.25rem);
+  --text-small: 1rem;
+  --text-base: 1.125rem;
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+  --text-h3: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --text-h2: clamp(1.875rem, 1.45rem + 1.9vw, 3rem);
+  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --text-hero: clamp(2.75rem, 1.5rem + 5vw, 5.75rem);
+  /* The spoken phrase, sized by the screen it fills: it exists to be read
+     from across a room. */
+  --text-room: clamp(2.875rem, min(14vw, 24vh), 15rem);
+  --text-room-long: clamp(2.75rem, min(9.5vw, 17vh), 9.5rem);
+  --text-room-second: clamp(1.75rem, min(6vw, 10vh), 5.5rem);
 }
+
+/* A phone on its side, where the spoken phrase needs all the height. */
+@custom-variant short (@media (max-height: 480px));
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
@@ -77,7 +63,6 @@
     font-size: var(--text-base);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
   }
 
   h1,
@@ -85,13 +70,28 @@
   h3 {
     text-wrap: balance;
     line-height: 1.08;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* Arabic joins its letters, so it takes no tracking, and its marks need
+     more room between lines than Latin does. */
+  :lang(ar) {
+    letter-spacing: 0;
+  }
+
+  h1:lang(ar),
+  h2:lang(ar),
+  h3:lang(ar) {
+    line-height: 1.35;
   }
 
   :focus-visible {
     outline: 3px solid currentColor;
-    outline-offset: 4px;
-    border-radius: 4px;
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -100,63 +100,47 @@
   }
 }
 
-/* Headings are separated from body text by weight and tracking rather
-   than by a second family — Tajawal is geometric enough that bold, tight
-   and large reads as display without changing typeface. */
-@utility display {
-  font-weight: 700;
-  letter-spacing: -0.035em;
-}
-
-/* A band that carries the app's night theme, inverting every token inside
-   it so children can keep using the same class names. */
+/* The closing band and footer. Re-points the tokens so children keep the
+   same class names. */
 @utility night {
   background: var(--color-night);
-  color: var(--color-night-ink);
-  --color-ground: var(--color-night);
-  --color-surface: var(--color-night-surface);
-  --color-hairline: var(--color-night-hairline);
-  --color-ink: var(--color-night-ink);
-  --color-muted: var(--color-night-muted);
-  --color-primary: var(--color-night-primary);
-  --color-danger: var(--color-night-danger);
-  --color-border: var(--color-night-hairline);
+  color: #ffffff;
+  --color-hairline: #1a6560;
+  --color-muted: #b4d3cf;
 }
 
 @layer components {
-  /* One orchestrated moment, not scattered effects: the hero phrase
-     arrives the way the app's fallback screen does — at once, at size. */
-  .phrase-enter {
-    animation: phrase-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  .press:active {
+    transform: scale(0.985);
   }
 
-  @keyframes phrase-in {
+  /* The one piece of motion on the page answers a tap: the tile that was
+     pressed grows into the screen that says it. */
+  .speaking[open] {
+    animation: fill-screen 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .speaking::backdrop {
+    background: transparent;
+  }
+
+  .speaking p {
+    line-height: 1.1;
+  }
+
+  .speaking p:lang(ar) {
+    line-height: 1.45;
+  }
+
+  @keyframes fill-screen {
     from {
-      opacity: 0;
-      transform: translate3d(0, 0.1em, 0);
-      filter: blur(2px);
+      clip-path: inset(
+        var(--from-top, 40%) var(--from-right, 40%) var(--from-bottom, 40%) var(--from-left, 40%) round
+          16px
+      );
     }
     to {
-      opacity: 1;
-      transform: none;
-      filter: none;
-    }
-  }
-
-  .reveal {
-    animation: reveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-timeline: view();
-    animation-range: entry 5% cover 26%;
-  }
-
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 26px, 0);
-    }
-    to {
-      opacity: 1;
-      transform: none;
+      clip-path: inset(0 round 0);
     }
   }
 }
@@ -166,11 +150,11 @@
     scroll-behavior: auto;
   }
 
-  .phrase-enter,
-  .reveal {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
+  .speaking[open] {
+    animation: none;
+  }
+
+  .press:active {
+    transform: none;
   }
 }

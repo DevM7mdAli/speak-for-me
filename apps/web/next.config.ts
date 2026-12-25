@@ -17,6 +17,8 @@ const config: NextConfig = {
   output: 'export',
   trailingSlash: true,
   images: { unoptimized: true },
+  // Each language has its own root layout, so no layout can hold a shared 404.
+  experimental: { globalNotFound: true },
   ...(basePath ? { basePath } : {}),
   // The libs are TypeScript source rather than built packages, so Next
   // has to compile them alongside the app.

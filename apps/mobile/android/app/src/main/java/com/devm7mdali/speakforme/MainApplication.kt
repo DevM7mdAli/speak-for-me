@@ -34,6 +34,11 @@ class MainApplication : Application(), ReactApplication {
     } catch (e: IllegalArgumentException) {
       ReleaseLevel.STABLE
     }
+    // speak-for-me: first launch direction
+    val direction = getSharedPreferences("com.facebook.react.modules.i18nmanager.I18nUtil", MODE_PRIVATE)
+    if (!direction.contains("RCTI18nUtil_forceRTL") && resources.configuration.locales[0].language == "ar") {
+      direction.edit().putBoolean("RCTI18nUtil_forceRTL", true).commit()
+    }
     loadReactNative(this)
     ApplicationLifecycleDispatcher.onApplicationCreate(this)
   }

@@ -2,13 +2,15 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { BrandMark } from './brand-mark';
+
 /**
  * Shared Open Graph artwork.
  *
  * Rendered by Satori, which supports flexbox and a subset of CSS — no grid,
  * no custom properties — so this is written flat and explicit rather than
  * reusing the site's Tailwind tokens. The colours are still the app's:
- * the icon's teal ground, the icon's coral, the app's off-white.
+ * the icon's teal ground, the site's coral accent, the app's off-white.
  *
  * The fonts are the exact TTFs the mobile app loads, so a link shared into
  * Slack or WhatsApp renders in the same typeface a nurse sees at the bedside.
@@ -66,63 +68,6 @@ function ArabicLine({ text, style }: { text: string; style: React.CSSProperties 
   );
 }
 
-/** The app icon, drawn with the primitives Satori understands. */
-function Mark({ size = 60 }: { size?: number }) {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        width: size,
-        height: size,
-        borderRadius: size * 0.22,
-        backgroundColor: '#006c67',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: size * 0.66,
-          height: size * 0.58,
-          borderRadius: size * 0.29,
-          backgroundColor: WHITE,
-        }}
-      >
-        {/* The waveform from the mark: short, tall, short. */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: size * 0.06 }}>
-          <div
-            style={{
-              width: size * 0.055,
-              height: size * 0.15,
-              borderRadius: size * 0.03,
-              backgroundColor: '#006c67',
-            }}
-          />
-          <div
-            style={{
-              width: size * 0.055,
-              height: size * 0.3,
-              borderRadius: size * 0.03,
-              backgroundColor: '#006c67',
-            }}
-          />
-          <div
-            style={{
-              width: size * 0.055,
-              height: size * 0.15,
-              borderRadius: size * 0.03,
-              backgroundColor: '#006c67',
-            }}
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function renderOgImage({ en, ar, eyebrow, title, subtitle }: OgOptions) {
   return new ImageResponse(
     (
@@ -139,7 +84,7 @@ export function renderOgImage({ en, ar, eyebrow, title, subtitle }: OgOptions) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-          <Mark />
+          <BrandMark size={60} />
           <div style={{ display: 'flex', fontSize: 34, fontWeight: 700, color: WHITE }}>
             Speak For Me
           </div>
@@ -210,10 +155,8 @@ export function renderOgImage({ en, ar, eyebrow, title, subtitle }: OgOptions) {
             color: MUTED,
           }}
         >
-          <div style={{ display: 'flex' }}>Bilingual · Offline · No account</div>
-          <div style={{ display: 'flex', color: 'rgba(255,255,255,0.3)' }}>—</div>
           {/* The claim boundary travels with the link, not just the page. */}
-          <div style={{ display: 'flex' }}>Not a nurse-call system</div>
+          <div style={{ display: 'flex' }}>Free, no account. Not a nurse-call system.</div>
         </div>
       </div>
     ),

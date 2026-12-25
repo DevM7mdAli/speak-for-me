@@ -1,0 +1,322 @@
+{
+  "_note": "Listing copy and alt text. Draft: awaiting a native Arabic check and the owner's sign-off. Line breaks are deliberate; an Arabic break never separates the two halves of an idafa. A slide may carry a tablet or play block, which overrides the shared text for that set.",
+  "slides": {
+    "who-and-how": {
+      "en": {
+        "headline": [
+          "For patients",
+          "who cannot speak"
+        ],
+        "support": [
+          "Tap a phrase and the phone",
+          "says it aloud."
+        ],
+        "alt": "Home screen: red Call the nurse button, the note Does not alert staff, and large tiles for typing, saved phrases and categories.",
+        "tablet": {
+          "support": [
+            "Tap a phrase and the tablet says it aloud."
+          ]
+        }
+      },
+      "ar": {
+        "headline": [
+          "صوت لمن",
+          "لا يستطيع الكلام"
+        ],
+        "support": [
+          "المس العبارة،",
+          "فينطقها الهاتف بصوت مسموع."
+        ],
+        "alt": "الشاشة الرئيسية: زر أحمر «أحتاج الممرض»، وتوضيح أنه لا يُنبّه الطاقم، ومربعات كبيرة للكتابة والعبارات المحفوظة والفئات.",
+        "tablet": {
+          "support": [
+            "المس العبارة، فينطقها الجهاز بصوت مسموع."
+          ]
+        }
+      }
+    },
+    "spoken-and-shown": {
+      "en": {
+        "headline": [
+          "Said aloud,",
+          "shown full screen"
+        ],
+        "support": [
+          "In English, in Arabic,",
+          "or one after the other."
+        ],
+        "alt": "Full-screen view while the phone is speaking: I need suction, written large in English and Arabic.",
+        "tablet": {
+          "support": [
+            "In English, in Arabic, or one after the other."
+          ],
+          "alt": "Full-screen view while the tablet is speaking: I need suction, written large in English and Arabic."
+        }
+      },
+      "ar": {
+        "headline": [
+          "تُنطق العبارة",
+          "وتظهر بملء الشاشة"
+        ],
+        "support": [
+          "بالعربية أو الإنجليزية،",
+          "أو باللغتين تباعاً."
+        ],
+        "alt": "عرض بملء الشاشة أثناء النطق: «أحتاج شفط الإفرازات» بخط كبير بالعربية والإنجليزية.",
+        "tablet": {
+          "support": [
+            "بالعربية أو الإنجليزية، أو باللغتين تباعاً."
+          ]
+        }
+      }
+    },
+    "where-it-hurts": {
+      "en": {
+        "headline": [
+          "Say where",
+          "it hurts"
+        ],
+        "support": [
+          "Phrases for pain, breathing,",
+          "basic needs and feelings."
+        ],
+        "alt": "Pain and body phrases as large picture tiles, including The pain is in my head and The pain is in my chest.",
+        "tablet": {
+          "support": [
+            "Phrases for pain, breathing, basic needs and feelings."
+          ]
+        }
+      },
+      "ar": {
+        "headline": [
+          "أين الألم؟",
+          "العبارة جاهزة"
+        ],
+        "support": [
+          "عبارات للألم والتنفس",
+          "والاحتياجات الأساسية والمشاعر."
+        ],
+        "alt": "عبارات الألم والجسم في مربعات كبيرة مع رموز، منها «الألم في رأسي» و«الألم في صدري».",
+        "tablet": {
+          "support": [
+            "عبارات للألم والتنفس والاحتياجات الأساسية والمشاعر."
+          ]
+        }
+      }
+    },
+    "not-a-nurse-call": {
+      "en": {
+        "headline": [
+          "This is not a",
+          "nurse-call system"
+        ],
+        "support": [
+          "The phone speaks the phrase.",
+          "It does not alert staff.",
+          "Keep using the ward’s own call system."
+        ],
+        "alt": "Red full-screen view while the app says Call the nurse. Text above: this is not a nurse-call system and does not alert staff.",
+        "tablet": {
+          "support": [
+            "The tablet speaks the phrase. It does not alert staff.",
+            "Keep using the ward’s own call system."
+          ]
+        },
+        "play": {
+          "support": [
+            "The phone speaks the phrase. It does not alert staff.",
+            "Keep using the ward’s own call system."
+          ]
+        }
+      },
+      "ar": {
+        "headline": [
+          "هذا ليس نظاماً",
+          "لاستدعاء الممرضين"
+        ],
+        "support": [
+          "ينطق الهاتف العبارة،",
+          "ولا يُنبّه الطاقم الطبي.",
+          "استمرّوا في استخدام نظام الاستدعاء الخاص بالقسم."
+        ],
+        "alt": "شاشة حمراء أثناء نطق عبارة «أحتاج الممرض»، وفوقها: هذا ليس نظاماً لاستدعاء الممرضين، ولا يُنبّه الطاقم الطبي.",
+        "tablet": {
+          "support": [
+            "ينطق الجهاز العبارة، ولا يُنبّه الطاقم الطبي.",
+            "استمرّوا في استخدام نظام الاستدعاء الخاص بالقسم."
+          ]
+        },
+        "play": {
+          "support": [
+            "ينطق الهاتف العبارة، ولا يُنبّه الطاقم الطبي.",
+            "استمرّوا في استخدام نظام الاستدعاء الخاص بالقسم."
+          ]
+        }
+      }
+    },
+    "screen-and-voice": {
+      "en": {
+        "headline": [
+          "One language shown,",
+          "another spoken"
+        ],
+        "support": [
+          "The patient reads Arabic while phrases",
+          "are spoken in English, or the reverse."
+        ],
+        "alt": "Caregiver setting named What the phone says out loud: same as the screen, both languages, always English or always Arabic.",
+        "tablet": {
+          "support": [
+            "The patient reads Arabic while phrases are spoken in English, or the reverse."
+          ]
+        }
+      },
+      "ar": {
+        "headline": [
+          "الشاشة بلغة،",
+          "والصوت بأخرى"
+        ],
+        "support": [
+          "يقرأ المريض بالعربية وتُنطق العبارات",
+          "بالإنجليزية، أو العكس."
+        ],
+        "alt": "إعداد «ما ينطق به الهاتف بصوت مسموع» وخياراته: نفس لغة الشاشة، اللغتان معاً، الإنجليزية دائماً، العربية دائماً.",
+        "tablet": {
+          "support": [
+            "يقرأ المريض بالعربية وتُنطق العبارات بالإنجليزية، أو العكس."
+          ]
+        }
+      }
+    },
+    "own-words": {
+      "en": {
+        "headline": [
+          "Type your",
+          "own words"
+        ],
+        "support": [
+          "The phone speaks what is typed,",
+          "in English or Arabic."
+        ],
+        "alt": "Typing screen with a short message in a large text box and a Speak button.",
+        "tablet": {
+          "support": [
+            "The tablet speaks what is typed, in English or Arabic."
+          ]
+        },
+        "play": {
+          "alt": "Typing screen with a short message in a large text box, above the keyboard."
+        }
+      },
+      "ar": {
+        "headline": [
+          "اكتب رسالتك",
+          "بكلماتك"
+        ],
+        "support": [
+          "ينطق الهاتف ما يُكتب،",
+          "بالعربية أو الإنجليزية."
+        ],
+        "alt": "شاشة الكتابة: رسالة قصيرة في مربع نص كبير وزر «انطق».",
+        "tablet": {
+          "support": [
+            "ينطق الجهاز ما يُكتب، بالعربية أو الإنجليزية."
+          ]
+        },
+        "play": {
+          "alt": "شاشة الكتابة: رسالة قصيرة في مربع نص كبير فوق لوحة المفاتيح."
+        }
+      }
+    },
+    "offline": {
+      "_note": "App Store only. Google Play uses no-account instead: see README.",
+      "en": {
+        "headline": [
+          "No internet needed.",
+          "No account."
+        ],
+        "support": [
+          "The phrases are built in. Speech uses",
+          "the voices installed on the device."
+        ],
+        "alt": "Home screen in the night theme, with the red Call the nurse button and the same large tiles on a dark background."
+      },
+      "ar": {
+        "headline": [
+          "بلا إنترنت،",
+          "وبلا حساب"
+        ],
+        "support": [
+          "العبارات مدمجة في التطبيق،",
+          "والنطق بالأصوات المثبتة على الجهاز."
+        ],
+        "alt": "الشاشة الرئيسية بالمظهر الليلي، بالأزرار الحمراء والمربعات الكبيرة نفسها على خلفية داكنة."
+      }
+    },
+    "no-account": {
+      "_note": "Google Play only. No offline or on-device voice claim here: see README.",
+      "en": {
+        "headline": [
+          "No account.",
+          "No sign-in."
+        ],
+        "support": [
+          "The phrases are built into the app."
+        ],
+        "alt": "Home screen in the night theme, with the red Call the nurse button and the same large tiles on a dark background."
+      },
+      "ar": {
+        "headline": [
+          "بلا حساب،",
+          "وبلا تسجيل دخول"
+        ],
+        "support": [
+          "العبارات مدمجة في التطبيق."
+        ],
+        "alt": "الشاشة الرئيسية بالمظهر الليلي، بالأزرار الحمراء والمربعات الكبيرة نفسها على خلفية داكنة."
+      }
+    }
+  },
+  "featureGraphic": {
+    "en": {
+      "headline": [
+        "Words for",
+        "when you",
+        "cannot speak"
+      ],
+      "alt": "Words for when you cannot speak, beside two large phrase tiles: The pain is in my chest, and The pain is in my arm or leg."
+    },
+    "ar": {
+      "headline": [
+        "كلمات",
+        "حين يتعذّر",
+        "الكلام"
+      ],
+      "alt": "«كلمات حين يتعذّر الكلام»، وبجانبها عبارتان كبيرتان: «الألم في صدري» و«الألم في ذراعي أو ساقي»."
+    }
+  },
+  "plain": {
+    "_note": "Alt text for tablet captures that have no phone slide.",
+    "about": {
+      "en": {
+        "alt": "Caregiver settings, About this app: This is not a nurse-call system. The red buttons do not alert staff or page anyone."
+      },
+      "ar": {
+        "alt": "إعدادات مقدم الرعاية، حول التطبيق: هذا ليس نظام استدعاء الممرضين، والأزرار الحمراء لا ترسل تنبيهاً للطاقم."
+      }
+    },
+    "saved-phrases": {
+      "en": {
+        "alt": "My phrases screen: favorites such as I need water and I want to see my family, then recently used phrases such as The tube hurts."
+      },
+      "ar": {
+        "alt": "شاشة «عباراتي»: المفضلة مثل «أحتاج ماء» و«أريد رؤية عائلتي»، ثم المستخدمة مؤخراً مثل «الأنبوب يؤلمني»."
+      }
+    }
+  },
+  "icon": {
+    "en": {
+      "alt": "White speech bubble with two mint sound waves, on teal."
+    }
+  }
+}

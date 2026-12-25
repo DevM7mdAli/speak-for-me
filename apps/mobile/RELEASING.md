@@ -18,6 +18,8 @@ for when EAS is unavailable.
 | --- | --- |
 | `app.json` | `expo.version`, `expo.ios.buildNumber`, `expo.android.versionCode`, `expo.ios.appleTeamId` |
 | `plugins/withAndroidReleaseSigning.js` | Signs Android release builds with the upload key; refuses to fall back to the debug key |
+| `plugins/withAndroidTextBounds.js` | Stops Android 15 and later dropping the last word of an Arabic phrase |
+| `plugins/withAndroidFirstLaunchDirection.js` | Opens right-to-left on the first launch of an Arabic phone, without a restart notice |
 | `plugins/withPodResourceBundleDeploymentTarget.js` | Raises pod resource bundles (ReachabilitySwift, from expo-updates) to a deployment target Xcode 27 accepts |
 | `credentials/android/upload-keystore.jks` | Play upload key (secret, backed up by you) |
 | `credentials/android/keystore.properties` | Its `storeFile`, `storePassword`, `keyAlias`, `keyPassword` |
@@ -133,6 +135,14 @@ properties file: `ANDROID_UPLOAD_STORE_FILE`, `ANDROID_UPLOAD_STORE_PASSWORD`,
 
 Things the stores ask for that are not in the code.
 
+- **Name.** Under the icon the app is "Speak For Me" / «أنا صوتك»
+  (`locales/`). The store title adds what people search for, within the
+  30-character limit both stores share:
+  - English: `Speak For Me: ICU & Bedside`
+  - Arabic: `أنا صوتك: لمرضى العناية`
+
+  Several apps are already called "Speak For Me", so the bare name is
+  unlikely to be accepted on the App Store. No trademark search has been done.
 - **Privacy policy URL**, required by both: `https://icu.mohammed.win/legal/privacy`.
   The legal documents in `libs/content/src/legal.ts` are still drafts
   awaiting a lawyer's review. That review must happen before the first
@@ -144,7 +154,9 @@ Things the stores ask for that are not in the code.
   apps declaration; App Store review may ask for the same clarifications.
 - **Data collection:** App Privacy on App Store Connect and Data safety on
   Play are both "no data collected". Everything stays in SQLite on the
-  device; there is no account, no analytics and no network calls.
+  device; there is no account, no analytics and no server of ours. On
+  Android the phone's own speech engine may use the network for a voice that
+  is not downloaded; the privacy policy says so.
 - **Permissions the build asks for**, so the answers match the binary:
   - iOS: photo library only (a caregiver can attach a photo to a custom
     phrase). No camera, microphone, or background audio mode.
@@ -156,10 +168,11 @@ Things the stores ask for that are not in the code.
 - **Platform minimums:** Play requires new apps to target Android 16
   (API 36) since 31 August 2026; React Native 0.86 does. Apple requires
   the iOS 26 SDK or newer; Xcode 27 satisfies it.
-- **Assets:** 1024×1024 icon (from `assets/images/app-icon-v2.png`),
-  iPhone 6.9" and 6.5" screenshots plus iPad 13" (the app supports tablets),
+- **Assets:** 1024×1024 icon (from `assets/images/app-icon-v3.png`),
+  iPhone 6.9" screenshots plus iPad 13" (the app supports tablets),
   Play phone screenshots plus 7" and 10" tablet, a 1024×500 feature graphic,
-  and a 512×512 Play icon.
+  and a 512×512 Play icon. All of them are in `store/out/`; see
+  `store/README.md`.
 - **Age rating / target audience:** adults; not designed for children.
 - **Accessibility and languages:** the listing should mention English and
   Arabic together, and the large-button, offline design.
@@ -187,4 +200,6 @@ Every script stops with a named next step. The common ones:
 and fails if the committed `android/app/build.gradle` ever loses the release
 signing config, or if the Expo template changes shape under the plugin.
 `plugins/__tests__/withPodResourceBundleDeploymentTarget.test.js` does the same
-for the resource bundle fix in the committed `ios/Podfile`.
+for the resource bundle fix in the committed `ios/Podfile`, and
+`withAndroidTextBounds.test.js` and `withAndroidFirstLaunchDirection.test.js`
+beside it do the same for the two Arabic layout fixes in `android/`.

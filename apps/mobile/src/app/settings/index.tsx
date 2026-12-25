@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { Linking, ScrollView, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +12,7 @@ import { Screen } from '@/components/Screen';
 import { ReadinessPanel } from '@/components/ReadinessPanel';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SpeechHealthPanel } from '@/components/SpeechHealthPanel';
+import { PRIVACY_POLICY_URL } from '@/constants/links';
 import { usePhraseBackup } from '@/hooks/usePhraseBackup';
 import { useLanguageSwitch, useSettings } from '@/hooks/useSettings';
 import type { Phrase } from '@/data/models';
@@ -384,6 +385,21 @@ export default function SettingsScreen() {
               {t('settings.notANurseCallBody')}
             </AppText>
           </View>
+          <BigButton
+            onPress={() => void Linking.openURL(PRIVACY_POLICY_URL).catch(() => {})}
+            accessibilityLabel={t('settings.privacyPolicy')}
+            accessibilityRole="link"
+            minSize={64}
+            className="flex-row gap-3 px-4"
+          >
+            <AppText weight="medium" className="flex-1">
+              {t('settings.privacyPolicy')}
+            </AppText>
+            <MaterialCommunityIcons name="open-in-new" size={26} color={colors.muted} />
+          </BigButton>
+          <AppText size="sm" muted selectable>
+            {PRIVACY_POLICY_URL}
+          </AppText>
         </Section>
 
         <Section title={t('settings.danger')}>

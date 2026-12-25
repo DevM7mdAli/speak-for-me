@@ -1,0 +1,93 @@
+[
+  {
+    "id": "emergency",
+    "en": "Emergency",
+    "ar": "طوارئ",
+    "phrases": [
+      {"en": "Call the nurse", "ar": "أحتاج الممرض"},
+      {"en": "I can't breathe well", "ar": "لا أستطيع التنفس جيداً"},
+      {"en": "I need suction", "ar": "أحتاج شفط الإفرازات"}
+    ]
+  },
+  {
+    "id": "airway",
+    "en": "Breathing & tube",
+    "ar": "التنفس والأنبوب",
+    "phrases": [
+      {"en": "I need to cough", "ar": "أحتاج أن أسعل"},
+      {"en": "The tube hurts", "ar": "الأنبوب يؤلمني"},
+      {"en": "Too much air", "ar": "الهواء كثير"},
+      {"en": "Not enough air", "ar": "الهواء غير كافٍ"},
+      {"en": "My mouth is dry", "ar": "فمي جاف"},
+      {"en": "I need lip balm", "ar": "أحتاج مرطب الشفاه"}
+    ]
+  },
+  {
+    "id": "pain-body",
+    "en": "Pain & body",
+    "ar": "الألم والجسم",
+    "phrases": [
+      {"en": "I'm in pain", "ar": "أشعر بألم"},
+      {"en": "The pain is in my head", "ar": "الألم في رأسي"},
+      {"en": "The pain is in my chest", "ar": "الألم في صدري"},
+      {"en": "The pain is in my stomach", "ar": "الألم في بطني"},
+      {"en": "The pain is in my arm or leg", "ar": "الألم في ذراعي أو ساقي"},
+      {"en": "The pain is getting worse", "ar": "الألم يزداد"},
+      {"en": "I need pain medicine", "ar": "أحتاج مسكناً للألم"},
+      {"en": "I feel sick", "ar": "أشعر بالغثيان"},
+      {"en": "I feel itchy", "ar": "أشعر بحكة"},
+      {"en": "I'm cold", "ar": "أشعر بالبرد"},
+      {"en": "I'm hot", "ar": "أشعر بالحر"}
+    ]
+  },
+  {
+    "id": "basic-needs",
+    "en": "Basic needs",
+    "ar": "احتياجات أساسية",
+    "phrases": [
+      {"en": "I need water", "ar": "أحتاج ماء"},
+      {"en": "I need the bathroom", "ar": "أحتاج الحمام"},
+      {"en": "I need to change position", "ar": "أحتاج تغيير وضعيتي"},
+      {"en": "I'm tired", "ar": "أنا متعب"},
+      {"en": "I want to sleep", "ar": "أريد أن أنام"},
+      {"en": "Too much light", "ar": "الضوء قوي"},
+      {"en": "Too much noise", "ar": "الصوت مرتفع"}
+    ]
+  },
+  {
+    "id": "questions",
+    "en": "Answers & questions",
+    "ar": "إجابات وأسئلة",
+    "phrases": [
+      {"en": "Yes", "ar": "نعم"},
+      {"en": "No", "ar": "لا"},
+      {"en": "I don't know", "ar": "لا أعرف"},
+      {"en": "Please wait", "ar": "انتظروا من فضلكم"},
+      {"en": "Where am I?", "ar": "أين أنا؟"},
+      {"en": "What day is it?", "ar": "ما هو اليوم؟"},
+      {"en": "How long have I been here?", "ar": "منذ متى وأنا هنا؟"}
+    ]
+  },
+  {
+    "id": "emotions",
+    "en": "Feelings",
+    "ar": "مشاعر",
+    "phrases": [
+      {"en": "I'm scared", "ar": "أشعر بالخوف"},
+      {"en": "I'm anxious", "ar": "أشعر بالقلق"},
+      {"en": "I'm comfortable", "ar": "أنا مرتاح"},
+      {"en": "Thank you", "ar": "شكراً"}
+    ]
+  },
+  {
+    "id": "people",
+    "en": "People",
+    "ar": "أشخاص",
+    "phrases": [
+      {"en": "I want to see my family", "ar": "أريد رؤية عائلتي"},
+      {"en": "Please call my family", "ar": "اتصلوا بعائلتي من فضلكم"},
+      {"en": "I want the doctor", "ar": "أريد الطبيب"},
+      {"en": "I want to pray", "ar": "أريد أن أصلي"}
+    ]
+  }
+]

@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 
 import i18n from '@/i18n';
-import { DEFAULT_SETTINGS, type AppSettings } from '@/data/models';
+import { firstRunSettings } from '@/data/firstRunSettings';
+import type { AppSettings } from '@/data/models';
 import { settingsRepository } from '@/data/repositories';
 
 interface SettingsState {
@@ -13,7 +14,7 @@ interface SettingsState {
 }
 
 export const useSettingsStore = create<SettingsState>((set, get) => ({
-  settings: DEFAULT_SETTINGS,
+  settings: firstRunSettings(),
   hydrated: false,
 
   hydrate: async () => {

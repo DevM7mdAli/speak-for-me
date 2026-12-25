@@ -116,9 +116,23 @@ function voicesForLanguage(voices: Speech.Voice[], language: AppLanguage) {
   return voices.filter((voice) => normalizeLocale(voice.language).split('-')[0] === language);
 }
 
+/**
+ * Google's Android voices come in pairs, `…-local` and `…-network`. The
+ * network one sends the phrase to a server and says nothing without a
+ * connection. Other engines and iOS do not use the suffix.
+ */
+function needsNetwork(voice: Speech.Voice) {
+  return voice.identifier.toLowerCase().endsWith('-network');
+}
+
 function bestVoice(voices: Speech.Voice[], language: AppLanguage) {
   const target = normalizeLocale(SPEECH_LOCALES[language]);
   return [...voices].sort((a, b) => {
+    // Ahead of accent and quality: a plainer voice that always speaks beats
+    // a better one that goes silent when the ward's Wi-Fi does.
+    const aNetwork = needsNetwork(a) ? 1 : 0;
+    const bNetwork = needsNetwork(b) ? 1 : 0;
+    if (aNetwork !== bNetwork) return aNetwork - bNetwork;
     const aExact = normalizeLocale(a.language) === target ? 1 : 0;
     const bExact = normalizeLocale(b.language) === target ? 1 : 0;
     if (aExact !== bExact) return bExact - aExact;

@@ -1,0 +1,448 @@
+{
+  "_note": "Everything visual that is not copy. Sizes are output pixels, crops are capture pixels. x positions are written for English and mirrored for Arabic; captures are never mirrored. Colour names are libs/brand tokens.",
+  "grounds": {
+    "teal": {
+      "ground": "light.primary",
+      "ink": "light.onPrimary",
+      "support": "light.onPrimary",
+      "edge": null
+    },
+    "red": {
+      "ground": "light.danger",
+      "ink": "light.onDanger",
+      "support": "light.onDanger",
+      "edge": "light.onDanger"
+    },
+    "night": {
+      "ground": "dark.ground",
+      "ink": "dark.ink",
+      "support": "dark.ink",
+      "edge": "dark.border"
+    },
+    "screen": {
+      "ground": "light.ground",
+      "ink": "light.primary",
+      "support": "light.ink",
+      "edge": null
+    },
+    "sage": {
+      "ground": "light.border",
+      "ink": "light.ink",
+      "support": "light.ink",
+      "edge": null
+    }
+  },
+  "sets": {
+    "app-store/{lang}/iphone-6.9": {
+      "captures": "ios-phone",
+      "canvas": [
+        1320,
+        2868
+      ],
+      "maxTextShare": 0.221,
+      "margin": 72,
+      "textTop": 100,
+      "panelTop": 590,
+      "radius": 56,
+      "edgeWidth": 3,
+      "type": {
+        "en": {
+          "headline": [
+            131,
+            1.04,
+            "-0.02em"
+          ],
+          "gap": 26,
+          "support": [
+            52,
+            1.3
+          ]
+        },
+        "ar": {
+          "headline": [
+            124,
+            1.3,
+            "0"
+          ],
+          "gap": 6,
+          "support": [
+            50,
+            1.5
+          ],
+          "textTop": 78
+        }
+      },
+      "slides": [
+        {
+          "id": "who-and-how",
+          "ground": "teal",
+          "capture": "01-home.png",
+          "crop": {
+            "y": 50
+          }
+        },
+        {
+          "id": "spoken-and-shown",
+          "ground": "teal",
+          "capture": "03-speak-both.png",
+          "bleedSides": true,
+          "radius": 0,
+          "crop": {
+            "y": 24
+          }
+        },
+        {
+          "id": "where-it-hurts",
+          "ground": "screen",
+          "capture": "05-pain.png",
+          "radius": 0,
+          "panelTop": 700,
+          "crop": {
+            "x": 49,
+            "y": 780,
+            "width": 1222
+          },
+          "en": {
+            "height": 1965
+          },
+          "ar": {
+            "height": 1925
+          }
+        },
+        {
+          "id": "not-a-nurse-call",
+          "ground": "red",
+          "capture": "02-speak-emergency.png",
+          "whole": true,
+          "panelTop": 672
+        },
+        {
+          "id": "screen-and-voice",
+          "ground": "sage",
+          "capture": "08b-speech-other.png",
+          "crop": {
+            "y": 50
+          }
+        },
+        {
+          "id": "own-words",
+          "ground": "teal",
+          "capture": "06-type.png",
+          "bleedSides": true,
+          "radius": 0,
+          "panelTop": 748,
+          "crop": {
+            "y": 748,
+            "height": 2120
+          }
+        },
+        {
+          "id": "offline",
+          "ground": "night",
+          "capture": "09-home-dark.png",
+          "crop": {
+            "y": 50
+          }
+        }
+      ]
+    },
+    "app-store/{lang}/ipad-13": {
+      "captures": "ios-ipad",
+      "canvas": [
+        2064,
+        2752
+      ],
+      "maxTextShare": 0.245,
+      "margin": 112,
+      "textTop": 96,
+      "panelTop": 720,
+      "radius": 56,
+      "edgeWidth": 3,
+      "type": {
+        "en": {
+          "headline": [
+            176,
+            1.04,
+            "-0.02em"
+          ],
+          "gap": 28,
+          "support": [
+            68,
+            1.3
+          ]
+        },
+        "ar": {
+          "headline": [
+            152,
+            1.3,
+            "0"
+          ],
+          "gap": 8,
+          "support": [
+            66,
+            1.4
+          ],
+          "textTop": 84
+        }
+      },
+      "slides": [
+        {
+          "id": "who-and-how",
+          "ground": "teal",
+          "capture": "01-home.png",
+          "crop": {
+            "y": 50
+          }
+        },
+        {
+          "id": "spoken-and-shown",
+          "ground": "teal",
+          "capture": "03b-speak-both-large.png",
+          "bleedSides": true,
+          "radius": 0,
+          "crop": {
+            "y": 50
+          },
+          "field": "light.ground",
+          "padTop": 44
+        },
+        {
+          "id": "where-it-hurts",
+          "ground": "screen",
+          "capture": "05-pain.png",
+          "radius": 0,
+          "panelTop": 780,
+          "crop": {
+            "x": 30,
+            "y": 459,
+            "width": 2004,
+            "height": 1854
+          }
+        },
+        {
+          "id": "not-a-nurse-call",
+          "ground": "red",
+          "capture": "02b-speak-emergency-large.png",
+          "whole": true,
+          "field": "light.danger",
+          "padTop": 44,
+          "crop": {
+            "y": 50
+          }
+        },
+        {
+          "id": "offline",
+          "ground": "night",
+          "capture": "09-home-dark.png",
+          "crop": {
+            "y": 50
+          }
+        }
+      ],
+      "copy": "tablet"
+    },
+    "google-play/{lang}/phone": {
+      "captures": "android-phone",
+      "canvas": [
+        2160,
+        3840
+      ],
+      "maxTextShare": 0.2,
+      "margin": 120,
+      "textTop": 100,
+      "panelTop": 812,
+      "radius": 88,
+      "edgeWidth": 5,
+      "type": {
+        "en": {
+          "headline": [
+            204,
+            1.04,
+            "-0.02em"
+          ],
+          "gap": 32,
+          "support": [
+            76,
+            1.28
+          ]
+        },
+        "ar": {
+          "headline": [
+            184,
+            1.3,
+            "0"
+          ],
+          "gap": 4,
+          "support": [
+            70,
+            1.38
+          ],
+          "textTop": 88
+        }
+      },
+      "slides": [
+        {
+          "id": "who-and-how",
+          "ground": "teal",
+          "capture": "01-home.png"
+        },
+        {
+          "id": "spoken-and-shown",
+          "ground": "teal",
+          "capture": "03-speak-both.png",
+          "bleedSides": true,
+          "radius": 0,
+          "field": "light.ground",
+          "crop": {
+            "x": -120,
+            "y": 20,
+            "width": 1520
+          }
+        },
+        {
+          "id": "where-it-hurts",
+          "ground": "screen",
+          "capture": "05-pain.png",
+          "radius": 0,
+          "crop": {
+            "x": 47,
+            "y": 750,
+            "width": 1186
+          },
+          "en": {
+            "panelTop": 876,
+            "height": 1480
+          },
+          "ar": {
+            "panelTop": 876,
+            "height": 1473
+          }
+        },
+        {
+          "id": "not-a-nurse-call",
+          "ground": "red",
+          "capture": "02-speak-emergency.png",
+          "whole": true,
+          "panelTop": 812
+        },
+        {
+          "id": "screen-and-voice",
+          "ground": "sage",
+          "capture": "08b-speech-other.png",
+          "crop": {
+            "y": 0
+          }
+        },
+        {
+          "id": "own-words",
+          "ground": "teal",
+          "capture": "06-type.png",
+          "crop": {
+            "y": 738
+          }
+        },
+        {
+          "id": "no-account",
+          "ground": "night",
+          "capture": "09-home-dark.png"
+        }
+      ],
+      "copy": "play"
+    }
+  },
+  "featureGraphic": {
+    "out": "google-play/{lang}/feature-graphic.png",
+    "captures": "android-phone",
+    "canvas": [
+      1024,
+      500
+    ],
+    "safe": [
+      154,
+      75,
+      870,
+      425
+    ],
+    "margin": 154,
+    "radius": 0,
+    "edgeWidth": 0,
+    "ground": "teal",
+    "capture": "05-pain.png",
+    "type": {
+      "en": {
+        "headline": [
+          66,
+          1.05,
+          "-0.02em"
+        ],
+        "textTop": 146
+      },
+      "ar": {
+        "headline": [
+          64,
+          1.35,
+          "0"
+        ],
+        "textTop": 122
+      }
+    },
+    "en": {
+      "panel": {
+        "x": 568,
+        "width": 302,
+        "top": 0
+      },
+      "crop": {
+        "x": 28,
+        "y": 1224,
+        "width": 612
+      }
+    },
+    "ar": {
+      "panel": {
+        "x": 559,
+        "width": 311,
+        "top": 0
+      },
+      "crop": {
+        "x": 636,
+        "y": 1209,
+        "width": 627
+      }
+    }
+  },
+  "plain": {
+    "google-play/{lang}/tablet-7": {
+      "captures": "android-tab7-916"
+    },
+    "google-play/{lang}/tablet-10": {
+      "captures": "android-tab10-916"
+    }
+  },
+  "plainShots": [
+    {
+      "capture": "01-home.png",
+      "id": "who-and-how"
+    },
+    {
+      "capture": "03-speak-both.png",
+      "id": "spoken-and-shown"
+    },
+    {
+      "capture": "05-pain.png",
+      "id": "where-it-hurts"
+    },
+    {
+      "capture": "11b-about.png",
+      "id": "about"
+    },
+    {
+      "capture": "07-my-phrases.png",
+      "id": "saved-phrases"
+    },
+    {
+      "capture": "09-home-dark.png",
+      "id": "no-account"
+    }
+  ]
+}

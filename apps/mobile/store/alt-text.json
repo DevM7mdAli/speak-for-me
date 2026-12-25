@@ -1,0 +1,262 @@
+{
+  "app-store/en/iphone-6.9/01-who-and-how.png": {
+    "lang": "en",
+    "alt": "Home screen: red Call the nurse button, the note Does not alert staff, and large tiles for typing, saved phrases and categories."
+  },
+  "app-store/en/iphone-6.9/02-spoken-and-shown.png": {
+    "lang": "en",
+    "alt": "Full-screen view while the phone is speaking: I need suction, written large in English and Arabic."
+  },
+  "app-store/en/iphone-6.9/03-where-it-hurts.png": {
+    "lang": "en",
+    "alt": "Pain and body phrases as large picture tiles, including The pain is in my head and The pain is in my chest."
+  },
+  "app-store/en/iphone-6.9/04-not-a-nurse-call.png": {
+    "lang": "en",
+    "alt": "Red full-screen view while the app says Call the nurse. Text above: this is not a nurse-call system and does not alert staff."
+  },
+  "app-store/en/iphone-6.9/05-screen-and-voice.png": {
+    "lang": "en",
+    "alt": "Caregiver setting named What the phone says out loud: same as the screen, both languages, always English or always Arabic."
+  },
+  "app-store/en/iphone-6.9/06-own-words.png": {
+    "lang": "en",
+    "alt": "Typing screen with a short message in a large text box and a Speak button."
+  },
+  "app-store/en/iphone-6.9/07-offline.png": {
+    "lang": "en",
+    "alt": "Home screen in the night theme, with the red Call the nurse button and the same large tiles on a dark background."
+  },
+  "app-store/en/ipad-13/01-who-and-how.png": {
+    "lang": "en",
+    "alt": "Home screen: red Call the nurse button, the note Does not alert staff, and large tiles for typing, saved phrases and categories."
+  },
+  "app-store/en/ipad-13/02-spoken-and-shown.png": {
+    "lang": "en",
+    "alt": "Full-screen view while the tablet is speaking: I need suction, written large in English and Arabic."
+  },
+  "app-store/en/ipad-13/03-where-it-hurts.png": {
+    "lang": "en",
+    "alt": "Pain and body phrases as large picture tiles, including The pain is in my head and The pain is in my chest."
+  },
+  "app-store/en/ipad-13/04-not-a-nurse-call.png": {
+    "lang": "en",
+    "alt": "Red full-screen view while the app says Call the nurse. Text above: this is not a nurse-call system and does not alert staff."
+  },
+  "app-store/en/ipad-13/05-offline.png": {
+    "lang": "en",
+    "alt": "Home screen in the night theme, with the red Call the nurse button and the same large tiles on a dark background."
+  },
+  "google-play/en/phone/01-who-and-how.png": {
+    "lang": "en",
+    "alt": "Home screen: red Call the nurse button, the note Does not alert staff, and large tiles for typing, saved phrases and categories."
+  },
+  "google-play/en/phone/02-spoken-and-shown.png": {
+    "lang": "en",
+    "alt": "Full-screen view while the phone is speaking: I need suction, written large in English and Arabic."
+  },
+  "google-play/en/phone/03-where-it-hurts.png": {
+    "lang": "en",
+    "alt": "Pain and body phrases as large picture tiles, including The pain is in my head and The pain is in my chest."
+  },
+  "google-play/en/phone/04-not-a-nurse-call.png": {
+    "lang": "en",
+    "alt": "Red full-screen view while the app says Call the nurse. Text above: this is not a nurse-call system and does not alert staff."
+  },
+  "google-play/en/phone/05-screen-and-voice.png": {
+    "lang": "en",
+    "alt": "Caregiver setting named What the phone says out loud: same as the screen, both languages, always English or always Arabic."
+  },
+  "google-play/en/phone/06-own-words.png": {
+    "lang": "en",
+    "alt": "Typing screen with a short message in a large text box, above the keyboard."
+  },
+  "google-play/en/phone/07-no-account.png": {
+    "lang": "en",
+    "alt": "Home screen in the night theme, with the red Call the nurse button and the same large tiles on a dark background."
+  },
+  "google-play/en/feature-graphic.png": {
+    "lang": "en",
+    "alt": "Words for when you cannot speak, beside two large phrase tiles: The pain is in my chest, and The pain is in my arm or leg."
+  },
+  "app-store/ar/iphone-6.9/01-who-and-how.png": {
+    "lang": "ar",
+    "alt": "الشاشة الرئيسية: زر أحمر «أحتاج الممرض»، وتوضيح أنه لا يُنبّه الطاقم، ومربعات كبيرة للكتابة والعبارات المحفوظة والفئات."
+  },
+  "app-store/ar/iphone-6.9/02-spoken-and-shown.png": {
+    "lang": "ar",
+    "alt": "عرض بملء الشاشة أثناء النطق: «أحتاج شفط الإفرازات» بخط كبير بالعربية والإنجليزية."
+  },
+  "app-store/ar/iphone-6.9/03-where-it-hurts.png": {
+    "lang": "ar",
+    "alt": "عبارات الألم والجسم في مربعات كبيرة مع رموز، منها «الألم في رأسي» و«الألم في صدري»."
+  },
+  "app-store/ar/iphone-6.9/04-not-a-nurse-call.png": {
+    "lang": "ar",
+    "alt": "شاشة حمراء أثناء نطق عبارة «أحتاج الممرض»، وفوقها: هذا ليس نظاماً لاستدعاء الممرضين، ولا يُنبّه الطاقم الطبي."
+  },
+  "app-store/ar/iphone-6.9/05-screen-and-voice.png": {
+    "lang": "ar",
+    "alt": "إعداد «ما ينطق به الهاتف بصوت مسموع» وخياراته: نفس لغة الشاشة، اللغتان معاً، الإنجليزية دائماً، العربية دائماً."
+  },
+  "app-store/ar/iphone-6.9/06-own-words.png": {
+    "lang": "ar",
+    "alt": "شاشة الكتابة: رسالة قصيرة في مربع نص كبير وزر «انطق»."
+  },
+  "app-store/ar/iphone-6.9/07-offline.png": {
+    "lang": "ar",
+    "alt": "الشاشة الرئيسية بالمظهر الليلي، بالأزرار الحمراء والمربعات الكبيرة نفسها على خلفية داكنة."
+  },
+  "app-store/ar/ipad-13/01-who-and-how.png": {
+    "lang": "ar",
+    "alt": "الشاشة الرئيسية: زر أحمر «أحتاج الممرض»، وتوضيح أنه لا يُنبّه الطاقم، ومربعات كبيرة للكتابة والعبارات المحفوظة والفئات."
+  },
+  "app-store/ar/ipad-13/02-spoken-and-shown.png": {
+    "lang": "ar",
+    "alt": "عرض بملء الشاشة أثناء النطق: «أحتاج شفط الإفرازات» بخط كبير بالعربية والإنجليزية."
+  },
+  "app-store/ar/ipad-13/03-where-it-hurts.png": {
+    "lang": "ar",
+    "alt": "عبارات الألم والجسم في مربعات كبيرة مع رموز، منها «الألم في رأسي» و«الألم في صدري»."
+  },
+  "app-store/ar/ipad-13/04-not-a-nurse-call.png": {
+    "lang": "ar",
+    "alt": "شاشة حمراء أثناء نطق عبارة «أحتاج الممرض»، وفوقها: هذا ليس نظاماً لاستدعاء الممرضين، ولا يُنبّه الطاقم الطبي."
+  },
+  "app-store/ar/ipad-13/05-offline.png": {
+    "lang": "ar",
+    "alt": "الشاشة الرئيسية بالمظهر الليلي، بالأزرار الحمراء والمربعات الكبيرة نفسها على خلفية داكنة."
+  },
+  "google-play/ar/phone/01-who-and-how.png": {
+    "lang": "ar",
+    "alt": "الشاشة الرئيسية: زر أحمر «أحتاج الممرض»، وتوضيح أنه لا يُنبّه الطاقم، ومربعات كبيرة للكتابة والعبارات المحفوظة والفئات."
+  },
+  "google-play/ar/phone/02-spoken-and-shown.png": {
+    "lang": "ar",
+    "alt": "عرض بملء الشاشة أثناء النطق: «أحتاج شفط الإفرازات» بخط كبير بالعربية والإنجليزية."
+  },
+  "google-play/ar/phone/03-where-it-hurts.png": {
+    "lang": "ar",
+    "alt": "عبارات الألم والجسم في مربعات كبيرة مع رموز، منها «الألم في رأسي» و«الألم في صدري»."
+  },
+  "google-play/ar/phone/04-not-a-nurse-call.png": {
+    "lang": "ar",
+    "alt": "شاشة حمراء أثناء نطق عبارة «أحتاج الممرض»، وفوقها: هذا ليس نظاماً لاستدعاء الممرضين، ولا يُنبّه الطاقم الطبي."
+  },
+  "google-play/ar/phone/05-screen-and-voice.png": {
+    "lang": "ar",
+    "alt": "إعداد «ما ينطق به الهاتف بصوت مسموع» وخياراته: نفس لغة الشاشة، اللغتان معاً، الإنجليزية دائماً، العربية دائماً."
+  },
+  "google-play/ar/phone/06-own-words.png": {
+    "lang": "ar",
+    "alt": "شاشة الكتابة: رسالة قصيرة في مربع نص كبير فوق لوحة المفاتيح."
+  },
+  "google-play/ar/phone/07-no-account.png": {
+    "lang": "ar",
+    "alt": "الشاشة الرئيسية بالمظهر الليلي، بالأزرار الحمراء والمربعات الكبيرة نفسها على خلفية داكنة."
+  },
+  "google-play/ar/feature-graphic.png": {
+    "lang": "ar",
+    "alt": "«كلمات حين يتعذّر الكلام»، وبجانبها عبارتان كبيرتان: «الألم في صدري» و«الألم في ذراعي أو ساقي»."
+  },
+  "google-play/en/tablet-7/01-who-and-how.png": {
+    "lang": "en",
+    "alt": "Home screen: red Call the nurse button, the note Does not alert staff, and large tiles for typing, saved phrases and categories."
+  },
+  "google-play/en/tablet-7/02-spoken-and-shown.png": {
+    "lang": "en",
+    "alt": "Full-screen view while the tablet is speaking: I need suction, written large in English and Arabic."
+  },
+  "google-play/en/tablet-7/03-where-it-hurts.png": {
+    "lang": "en",
+    "alt": "Pain and body phrases as large picture tiles, including The pain is in my head and The pain is in my chest."
+  },
+  "google-play/en/tablet-7/04-about.png": {
+    "lang": "en",
+    "alt": "Caregiver settings, About this app: This is not a nurse-call system. The red buttons do not alert staff or page anyone."
+  },
+  "google-play/en/tablet-7/05-saved-phrases.png": {
+    "lang": "en",
+    "alt": "My phrases screen: favorites such as I need water and I want to see my family, then recently used phrases such as The tube hurts."
+  },
+  "google-play/en/tablet-7/06-no-account.png": {
+    "lang": "en",
+    "alt": "Home screen in the night theme, with the red Call the nurse button and the same large tiles on a dark background."
+  },
+  "google-play/en/tablet-10/01-who-and-how.png": {
+    "lang": "en",
+    "alt": "Home screen: red Call the nurse button, the note Does not alert staff, and large tiles for typing, saved phrases and categories."
+  },
+  "google-play/en/tablet-10/02-spoken-and-shown.png": {
+    "lang": "en",
+    "alt": "Full-screen view while the tablet is speaking: I need suction, written large in English and Arabic."
+  },
+  "google-play/en/tablet-10/03-where-it-hurts.png": {
+    "lang": "en",
+    "alt": "Pain and body phrases as large picture tiles, including The pain is in my head and The pain is in my chest."
+  },
+  "google-play/en/tablet-10/04-about.png": {
+    "lang": "en",
+    "alt": "Caregiver settings, About this app: This is not a nurse-call system. The red buttons do not alert staff or page anyone."
+  },
+  "google-play/en/tablet-10/05-saved-phrases.png": {
+    "lang": "en",
+    "alt": "My phrases screen: favorites such as I need water and I want to see my family, then recently used phrases such as The tube hurts."
+  },
+  "google-play/en/tablet-10/06-no-account.png": {
+    "lang": "en",
+    "alt": "Home screen in the night theme, with the red Call the nurse button and the same large tiles on a dark background."
+  },
+  "google-play/ar/tablet-7/01-who-and-how.png": {
+    "lang": "ar",
+    "alt": "الشاشة الرئيسية: زر أحمر «أحتاج الممرض»، وتوضيح أنه لا يُنبّه الطاقم، ومربعات كبيرة للكتابة والعبارات المحفوظة والفئات."
+  },
+  "google-play/ar/tablet-7/02-spoken-and-shown.png": {
+    "lang": "ar",
+    "alt": "عرض بملء الشاشة أثناء النطق: «أحتاج شفط الإفرازات» بخط كبير بالعربية والإنجليزية."
+  },
+  "google-play/ar/tablet-7/03-where-it-hurts.png": {
+    "lang": "ar",
+    "alt": "عبارات الألم والجسم في مربعات كبيرة مع رموز، منها «الألم في رأسي» و«الألم في صدري»."
+  },
+  "google-play/ar/tablet-7/04-about.png": {
+    "lang": "ar",
+    "alt": "إعدادات مقدم الرعاية، حول التطبيق: هذا ليس نظام استدعاء الممرضين، والأزرار الحمراء لا ترسل تنبيهاً للطاقم."
+  },
+  "google-play/ar/tablet-7/05-saved-phrases.png": {
+    "lang": "ar",
+    "alt": "شاشة «عباراتي»: المفضلة مثل «أحتاج ماء» و«أريد رؤية عائلتي»، ثم المستخدمة مؤخراً مثل «الأنبوب يؤلمني»."
+  },
+  "google-play/ar/tablet-7/06-no-account.png": {
+    "lang": "ar",
+    "alt": "الشاشة الرئيسية بالمظهر الليلي، بالأزرار الحمراء والمربعات الكبيرة نفسها على خلفية داكنة."
+  },
+  "google-play/ar/tablet-10/01-who-and-how.png": {
+    "lang": "ar",
+    "alt": "الشاشة الرئيسية: زر أحمر «أحتاج الممرض»، وتوضيح أنه لا يُنبّه الطاقم، ومربعات كبيرة للكتابة والعبارات المحفوظة والفئات."
+  },
+  "google-play/ar/tablet-10/02-spoken-and-shown.png": {
+    "lang": "ar",
+    "alt": "عرض بملء الشاشة أثناء النطق: «أحتاج شفط الإفرازات» بخط كبير بالعربية والإنجليزية."
+  },
+  "google-play/ar/tablet-10/03-where-it-hurts.png": {
+    "lang": "ar",
+    "alt": "عبارات الألم والجسم في مربعات كبيرة مع رموز، منها «الألم في رأسي» و«الألم في صدري»."
+  },
+  "google-play/ar/tablet-10/04-about.png": {
+    "lang": "ar",
+    "alt": "إعدادات مقدم الرعاية، حول التطبيق: هذا ليس نظام استدعاء الممرضين، والأزرار الحمراء لا ترسل تنبيهاً للطاقم."
+  },
+  "google-play/ar/tablet-10/05-saved-phrases.png": {
+    "lang": "ar",
+    "alt": "شاشة «عباراتي»: المفضلة مثل «أحتاج ماء» و«أريد رؤية عائلتي»، ثم المستخدمة مؤخراً مثل «الأنبوب يؤلمني»."
+  },
+  "google-play/ar/tablet-10/06-no-account.png": {
+    "lang": "ar",
+    "alt": "الشاشة الرئيسية بالمظهر الليلي، بالأزرار الحمراء والمربعات الكبيرة نفسها على خلفية داكنة."
+  },
+  "google-play/icon-512.png": {
+    "lang": "en",
+    "alt": "White speech bubble with two mint sound waves, on teal."
+  }
+}

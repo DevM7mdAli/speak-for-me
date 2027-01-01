@@ -1,4 +1,4 @@
-import { Vibration } from 'react-native';
+import { Platform, Vibration } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import * as Speech from 'expo-speech';
 import { create } from 'zustand';
@@ -112,6 +112,17 @@ function normalizeLocale(locale: string) {
   return locale.replace('_', '-').toLowerCase();
 }
 
+/**
+ * The language to ask for when no voice is known, which is the state after
+ * the voice check fails or times out. Android's expo-speech accepts only a
+ * bare language: it rejects `ar-SA` and silently speaks in the phone's own
+ * language, so an English phone would hand Arabic to an English voice and
+ * still report it as spoken. iOS matches on the full locale.
+ */
+function fallbackSpeechLanguage(language: AppLanguage) {
+  return Platform.OS === 'android' ? language : SPEECH_LOCALES[language];
+}
+
 function voicesForLanguage(voices: Speech.Voice[], language: AppLanguage) {
   return voices.filter((voice) => normalizeLocale(voice.language).split('-')[0] === language);
 }
@@ -223,7 +234,7 @@ function speakPart(
         // Prefer the resolved voice's own locale: bestVoice() may have
         // fallen back from ar-SA to another Arabic variant, and passing a
         // contradicting language leaves the engine to guess.
-        language: resolvedVoice?.language ?? SPEECH_LOCALES[part.language],
+        language: resolvedVoice?.language ?? fallbackSpeechLanguage(part.language),
         voice: resolvedVoice?.identifier,
         rate: settings.speechRate,
         volume: 1,

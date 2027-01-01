@@ -8,7 +8,7 @@ Run tasks from the repository root: `pnpm test`, `pnpm typecheck`, `pnpm lint`,
 
 ## apps/mobile — Expo HAS CHANGED
 
-Read the exact versioned docs at https://docs.expo.dev/versions/v57.0.0/ before
+Read the exact versioned docs at https://docs.expo.dev/versions/v59.0.0/ before
 writing any code.
 
 This app is safety-adjacent. Every failure needs a named next channel, and every

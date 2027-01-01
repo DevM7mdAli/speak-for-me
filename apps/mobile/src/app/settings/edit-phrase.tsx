@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { Image, KeyboardAvoidingView, ScrollView, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-import { File, Paths } from 'expo-file-system';
-import { randomUUID } from 'expo-crypto';
+import { File } from 'expo-file-system';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { LayoutDirection } from 'uniwind';
@@ -13,6 +12,7 @@ import { BigButton } from '@/components/BigButton';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { persistPhoto } from '@/data/files';
 import type { Phrase } from '@/data/models';
 import { phraseRepository } from '@/data/repositories';
 import { useSettings } from '@/hooks/useSettings';
@@ -21,12 +21,8 @@ import { useAppColors } from '@/theme/useAppColors';
 
 const MY_WORDS_CATEGORY_ID = 'my-words';
 
-/** Copy a picked photo out of the picker cache into permanent app storage. */
-function persistPhoto(pickedUri: string): string {
-  const destination = new File(Paths.document, `phrase-photo-${randomUUID()}.jpg`);
-  new File(pickedUri).copy(destination);
-  return destination.uri;
-}
+/** Pasted text can hold line breaks; a phrase is always one line. */
+const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
 
 function deletePhotoQuietly(uri?: string) {
   if (!uri) return;
@@ -95,12 +91,12 @@ export default function EditPhraseScreen() {
       // more often than it looks like it should.
       let savedPhotoUri = photoUri;
       if (photoUri && photoUri !== original?.photoUri) {
-        savedPhotoUri = persistPhoto(photoUri);
+        savedPhotoUri = await persistPhoto(photoUri);
       }
 
       const input = {
         categoryId: MY_WORDS_CATEGORY_ID,
-        text: { en: textEn.trim(), ar: textAr.trim() },
+        text: { en: oneLine(textEn), ar: oneLine(textAr) },
         photoUri: savedPhotoUri,
       };
       if (original) {
@@ -133,6 +129,11 @@ export default function EditPhraseScreen() {
     router.back();
   };
 
+  // Multi-line on purpose. In a single-line field on iOS, React Native sets the
+  // text again after the first letter, and any letter typed during that call is
+  // lost ("M daughter Sara", "انتي" for "ابنتي"). Multi-line fields are not
+  // affected, and a long phrase wraps instead of scrolling out of sight. Return
+  // still closes the keyboard.
   const inputClassName = `min-h-16 rounded-control border-2 border-border bg-surface p-4 font-tajawal ${textSizeClass('md', textScale)} text-foreground high-contrast:border-[3px]`;
 
   return (
@@ -148,6 +149,9 @@ export default function EditPhraseScreen() {
             <TextInput
               value={textEn}
               onChangeText={setTextEn}
+              multiline
+              scrollEnabled={false}
+              submitBehavior="blurAndSubmit"
               accessibilityLabel={t('editPhrase.textEn')}
               className={`${inputClassName} text-left`}
             />
@@ -158,6 +162,9 @@ export default function EditPhraseScreen() {
             <TextInput
               value={textAr}
               onChangeText={setTextAr}
+              multiline
+              scrollEnabled={false}
+              submitBehavior="blurAndSubmit"
               accessibilityLabel={t('editPhrase.textAr')}
               className={`${inputClassName} text-right`}
             />

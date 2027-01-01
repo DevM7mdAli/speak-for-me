@@ -26,6 +26,8 @@ import { platformDirectionDeps } from '@/hooks/useSettings';
 import { applyLanguageDirection } from '@/i18n/languageSwitch';
 import { usePhraseStore } from '@/store/phraseStore';
 import { useSettingsStore } from '@/store/settingsStore';
+import { watchSoundOutput } from '@/store/soundOutputStore';
+import { watchSpeechRecovery } from '@/store/speechRecovery';
 import { useSpeechStore } from '@/store/speechStore';
 
 SplashScreen.preventAutoHideAsync();
@@ -133,6 +135,9 @@ export default function RootLayout() {
       SplashScreen.hideAsync();
     }
   }, [fontsLoaded, dataReady]);
+
+  useEffect(() => watchSoundOutput(), []);
+  useEffect(() => watchSpeechRecovery(), []);
 
   useEffect(() => {
     Uniwind.setTheme(theme);

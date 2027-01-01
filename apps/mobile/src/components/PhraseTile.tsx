@@ -8,7 +8,7 @@ import { usePhraseText } from '@/hooks/usePhraseText';
 import { useSpeechStore } from '@/store/speechStore';
 import { useAppColors } from '@/theme/useAppColors';
 import { AppText } from './AppText';
-import { BigButton } from './BigButton';
+import { BigButton, TILE_SIZE } from './BigButton';
 
 type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
 
@@ -49,9 +49,10 @@ export function PhraseTile({ phrase, onSpeak, onToggleFavorite }: PhraseTileProp
         onPress={() => onSpeak(phrase)}
         accessibilityLabel={t('a11y.speaks', { text })}
         accessibilityState={{ busy: isSpeaking }}
-        tone={isSpeaking ? 'primary' : 'default'}
+        tone={isSpeaking ? 'primary' : 'tile'}
+        minSize={TILE_SIZE}
         haptic={false}
-        className="min-h-36 border-accent/35 p-3"
+        className="p-3"
       >
         {isSpeaking ? (
           <ActivityIndicator size="large" colorClassName="accent-on-primary" />

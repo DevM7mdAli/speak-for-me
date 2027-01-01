@@ -18,7 +18,7 @@ own tooling, so the Expo app's Metro, Jest and native build setup is untouched b
 
 ```text
 apps/
-  mobile/    Expo SDK 57 app — the thing patients use
+  mobile/    Expo SDK 59 app — the thing patients use
   web/       Next.js 16 + Tailwind 4 marketing and legal site
 libs/
   brand/     Design tokens, lifted from the app's global.css
@@ -62,12 +62,23 @@ pnpm web dev
 
 ## apps/mobile
 
-Expo SDK 57, React Native 0.86, expo-router, Zustand, expo-sqlite, uniwind.
+Expo SDK 59, React Native 0.89, expo-router, Zustand, expo-sqlite, uniwind.
 
 The app is offline-first: SQLite on the device, seeded from a JSON file compiled into
 the bundle, which also serves as the fallback when the database will not open. Speech
 goes through the platform TTS engine, and every failure has a named next channel —
-audio, then full-screen text, then vibration.
+audio, then full-screen text, then vibration. A phrase spoken at zero volume, or under
+Do Not Disturb, counts as a failure: the text stays up until someone closes it.
+
+Two pieces of native code support that:
+
+- `apps/mobile/modules/sound-output` reads the volume, mute and Do Not Disturb, and
+  turns the sound up. iOS has no supported call for setting the volume, so the module
+  moves the system volume slider, and the app says to use the volume buttons when the
+  level did not change. The simulator has no volume; the module explains how to fake one.
+- `patches/expo-speech@59.0.0.patch` lets Android reconnect to the speech engine after it
+  fails, updates or is installed. The package ships compiled, so `expo.autolinking` in
+  `apps/mobile/package.json` builds it from source. Renew both when upgrading Expo.
 
 Tests cover the reliability paths rather than the UI: language switching, the speech
 sequencing contract, the seed's completeness and reachability, the schema and settings
@@ -81,8 +92,8 @@ Store releases are built and submitted with EAS, with local Xcode/Gradle scripts
 fallback. [apps/mobile/RELEASING.md](apps/mobile/RELEASING.md) has the one-time setup,
 the per-release steps for Google Play and the App Store, and the listing checklist.
 
-When adding or changing Expo APIs, check the SDK 57 documentation first:
-<https://docs.expo.dev/versions/v57.0.0/>
+When adding or changing Expo APIs, check the SDK 59 documentation first:
+<https://docs.expo.dev/versions/v59.0.0/>
 
 ## apps/web
 

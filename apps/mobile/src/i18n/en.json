@@ -52,7 +52,27 @@
     "iosSilentModeHelp": "On iPhone, turn off Silent Mode, raise the volume, and manage voices in Settings › Accessibility › Spoken Content › Voices.",
     "androidVoiceHelp": "In the device’s text-to-speech settings, download the voice for each language, or it may only speak with internet. Then check the media volume.",
     "noVoiceForLanguage": "Install a {{language}} voice in device settings.",
-    "textTooLong": "This message is too long to speak."
+    "textTooLong": "This message is too long to speak.",
+    "statusEngineMissing": "The speech engine is not responding.",
+    "recheckHint": "The app keeps checking and will speak again as soon as it is back. Until then, phrases show full-screen.",
+    "working": "Speech is working again"
+  },
+  "sound": {
+    "offTitle": "Sound is off",
+    "offHint": "Phrases show on the screen, but nobody will hear them.",
+    "lowTitle": "The volume is low",
+    "lowHint": "People across the room may not hear the phrases.",
+    "blockedTitle": "Do Not Disturb is silencing this device",
+    "blockedHint": "A caregiver can turn it off in the device settings. Until then, phrases only show on the screen.",
+    "goodTitle": "The volume is high enough",
+    "unknownTitle": "The volume could not be read",
+    "level": "Volume {{percent}}%",
+    "turnUp": "Turn sound up",
+    "turnUpAndRepeat": "Turn sound up and say it again",
+    "useButtons": "The app could not change the volume. Press the volume-up button on the side of the device.",
+    "openBlockedSettings": "Open Do Not Disturb settings",
+    "showScreen": "Sound is off. Show this screen.",
+    "on": "Sound is on"
   },
   "type": {
     "title": "Type a message",
@@ -185,6 +205,7 @@
     "ready": "This device is ready for a patient",
     "notReady": "Not ready yet",
     "pin": "Caregiver PIN set",
+    "volume": "Volume high enough to hear across the room",
     "voice": "{{language}} voice installed",
     "heard": "{{language}} sound confirmed by a caregiver",
     "manualTitle": "Check these yourself — the app cannot see them:",

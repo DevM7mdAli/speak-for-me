@@ -1,2 +1,2 @@
-CFBundleDisplayName = "Speak For Me";
-NSPhotoLibraryUsageDescription = "Allows a caregiver to attach a photo to a custom phrase card.";
+"CFBundleDisplayName" = "Speak For Me";
+"NSPhotoLibraryUsageDescription" = "Allows a caregiver to attach a photo to a custom phrase card.";

@@ -1,9 +1,10 @@
 import { useCallback, useState } from 'react';
 import * as DocumentPicker from 'expo-document-picker';
 import * as Sharing from 'expo-sharing';
-import { File, Paths } from 'expo-file-system';
+import { File } from 'expo-file-system';
 
-import { buildBackup, parseBackup } from '@/data/phraseBackup';
+import { writeBackupFile } from '@/data/files';
+import { parseBackup } from '@/data/phraseBackup';
 import { phraseRepository } from '@/data/repositories';
 import { usePhraseStore } from '@/store/phraseStore';
 
@@ -30,16 +31,13 @@ export function usePhraseBackup() {
     setBusy(true);
     try {
       const phrases = await phraseRepository.getPhrases('my-words');
-      const file = new File(Paths.cache, 'speak-for-me-phrases.json');
-      if (file.exists) file.delete();
-      file.create();
-      file.write(buildBackup(phrases));
+      const uri = await writeBackupFile(phrases);
 
       if (!(await Sharing.isAvailableAsync())) {
         setResult({ kind: 'failed', reason: 'sharing-unavailable' });
         return;
       }
-      await Sharing.shareAsync(file.uri, {
+      await Sharing.shareAsync(uri, {
         mimeType: 'application/json',
         dialogTitle: 'Speak For Me phrases',
       });

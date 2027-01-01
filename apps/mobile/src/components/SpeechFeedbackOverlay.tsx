@@ -5,12 +5,13 @@ import { useTranslation } from 'react-i18next';
 
 import { useAnnounce } from '@/hooks/useAnnounce';
 import { useSettings } from '@/hooks/useSettings';
-import { useSpeech } from '@/hooks/useSpeech';
 import { speechOverlayMode } from '@/store/speechOverlay';
+import { isSilent, useSoundOutputStore } from '@/store/soundOutputStore';
 import { useSpeechStore } from '@/store/speechStore';
 import { useAppColors } from '@/theme/useAppColors';
 import { AppText } from './AppText';
 import { BigButton } from './BigButton';
+import { TurnSoundUpButton } from './TurnSoundUpButton';
 
 /**
  * The phrase channel.
@@ -26,20 +27,30 @@ export function SpeechFeedbackOverlay() {
   const { t } = useTranslation();
   const colors = useAppColors();
   const { theme } = useSettings();
-  const { speakText } = useSpeech();
   const playback = useSpeechStore((state) => state.playback);
   const dismissPlayback = useSpeechStore((state) => state.dismissPlayback);
+  const speak = useSpeechStore((state) => state.speak);
+  const sound = useSoundOutputStore((state) => state.status);
 
   const mode = speechOverlayMode(playback);
   const failed = mode === 'failed';
   const emergency = playback.emergency;
+  // Said from the first moment, not once the silent phrase has finished:
+  // "Speaking…" over a phone at zero volume sends the reader away.
+  const silent = isSilent(sound);
+
+  const title = failed
+    ? t(emergency ? 'speech.emergencyFallback' : silent ? 'sound.showScreen' : 'speech.outputFailed')
+    : t(silent ? 'sound.showScreen' : 'speech.speaking');
+
+  /** All of it again, in both languages when there are two. */
+  const sayAgain = () =>
+    void speak(playback.parts, { emergency: playback.emergency, phraseId: playback.phraseId });
 
   // accessibilityLiveRegion is Android-only; announce explicitly so a
   // caregiver using VoiceOver hears the failure too.
   useAnnounce(
-    failed
-      ? `${t(emergency ? 'speech.emergencyFallback' : 'speech.outputFailed')}. ${playback.text}`
-      : undefined,
+    mode !== 'hidden' && (failed || silent) ? `${title}. ${playback.text}` : undefined,
   );
 
   // Emergency keeps its red ground in both modes: the colour is the alarm,
@@ -63,30 +74,30 @@ export function SpeechFeedbackOverlay() {
         className={`flex-1 items-center gap-4 px-6 pt-safe-offset-6 pb-safe-offset-6 ${onDanger ? 'bg-danger' : 'bg-background'}`}
       >
         <MaterialCommunityIcons
-          name={failed ? (emergency ? 'alert-circle' : 'volume-off') : 'volume-high'}
+          name={failed && emergency ? 'alert-circle' : failed || silent ? 'volume-off' : 'volume-high'}
           size={64}
-          color={onDanger ? colors.onDanger : failed ? colors.danger : colors.primary}
+          color={onDanger ? colors.onDanger : failed || silent ? colors.danger : colors.primary}
         />
 
         <AppText
           size="xl"
           weight="bold"
-          tone={failed ? textTone : onDanger ? 'onDanger' : 'primary'}
+          tone={failed || silent ? textTone : onDanger ? 'onDanger' : 'primary'}
           className="text-center"
           accessibilityLiveRegion="assertive"
         >
-          {failed
-            ? t(emergency ? 'speech.emergencyFallback' : 'speech.outputFailed')
-            : t('speech.speaking')}
+          {title}
         </AppText>
 
-        {/* The message itself. Same size and position in both modes, so a
-            failure never moves the text a reader is already looking at.
-            When a phrase is spoken in two languages, both are shown: if the
-            phone is addressing two readers, so is the screen. */}
+        {/* The message itself, at the same size in both modes, centred in
+            whatever space the lines and buttons around it leave. When a phrase is spoken in two languages, both are shown: if the
+            phone is addressing two readers, so is the screen.
+            `grow`, not a minimum height of 100%: that came out taller than
+            the space left once the failure lines appear, and on iPhone it
+            centred the phrase out of sight. */}
         <ScrollView
           className="w-full flex-1"
-          contentContainerClassName="min-h-full items-center justify-center gap-4 px-2"
+          contentContainerClassName="grow items-center justify-center gap-4 px-2"
         >
           {(playback.parts.length > 0
             ? playback.parts
@@ -116,12 +127,23 @@ export function SpeechFeedbackOverlay() {
           </AppText>
         )}
 
+        {(sound === 'blocked' || (silent && failed && emergency)) && (
+          <AppText size="md" weight="medium" tone={textTone} className="text-center">
+            {t(sound === 'blocked' ? 'sound.blockedTitle' : 'sound.offTitle')}
+          </AppText>
+        )}
+
         <View className="w-full max-w-xl gap-3">
-          {failed && (
+          {sound === 'off' && (
+            <TurnSoundUpButton
+              label={t('sound.turnUpAndRepeat')}
+              onRaised={sayAgain}
+              onDanger={onDanger}
+            />
+          )}
+          {failed && sound !== 'off' && (
             <BigButton
-              onPress={() =>
-                speakText(playback.text, playback.language, { emergency: playback.emergency })
-              }
+              onPress={sayAgain}
               accessibilityLabel={t('speech.tryAgain')}
               haptic={false}
               className="flex-row gap-3 px-4"

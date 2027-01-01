@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useSettings } from '@/hooks/useSettings';
 import { bedsideReadiness } from '@/store/readiness';
+import { useSoundOutputStore } from '@/store/soundOutputStore';
 import { useSpeechStore } from '@/store/speechStore';
 import { useAppColors } from '@/theme/useAppColors';
 import { AppText } from './AppText';
@@ -11,7 +12,6 @@ import { AppText } from './AppText';
 /** Physical checks this code cannot see, listed so they are not forgotten. */
 const MANUAL_REMINDERS = [
   'readiness.manualCharger',
-  'readiness.manualSilent',
   'readiness.manualReach',
   'readiness.manualBoard',
 ] as const;
@@ -29,7 +29,11 @@ export function ReadinessPanel() {
   const settings = useSettings();
   const capabilities = useSpeechStore((state) => state.capabilities);
 
-  const { items, ready } = bedsideReadiness(settings, capabilities);
+  const sound = useSoundOutputStore((state) => state.status);
+
+  const { items, ready } = bedsideReadiness(settings, capabilities, sound);
+  const reminders =
+    sound === 'unknown' ? ['readiness.manualSilent', ...MANUAL_REMINDERS] : MANUAL_REMINDERS;
 
   return (
     <View className="gap-3">
@@ -68,7 +72,7 @@ export function ReadinessPanel() {
         {t('readiness.manualTitle')}
       </AppText>
       <View className="gap-1">
-        {MANUAL_REMINDERS.map((key) => (
+        {reminders.map((key) => (
           <AppText key={key} size="sm" muted>
             {`· ${t(key)}`}
           </AppText>

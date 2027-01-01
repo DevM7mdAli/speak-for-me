@@ -21,6 +21,9 @@ import { useAppColors } from '@/theme/useAppColors';
 
 const MY_WORDS_CATEGORY_ID = 'my-words';
 
+/** Pasted text can hold line breaks; a phrase is always one line. */
+const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
+
 function deletePhotoQuietly(uri?: string) {
   if (!uri) return;
   try {
@@ -93,7 +96,7 @@ export default function EditPhraseScreen() {
 
       const input = {
         categoryId: MY_WORDS_CATEGORY_ID,
-        text: { en: textEn.trim(), ar: textAr.trim() },
+        text: { en: oneLine(textEn), ar: oneLine(textAr) },
         photoUri: savedPhotoUri,
       };
       if (original) {
@@ -126,6 +129,11 @@ export default function EditPhraseScreen() {
     router.back();
   };
 
+  // Multi-line on purpose. In a single-line field on iOS, React Native sets the
+  // text again after the first letter, and any letter typed during that call is
+  // lost ("M daughter Sara", "انتي" for "ابنتي"). Multi-line fields are not
+  // affected, and a long phrase wraps instead of scrolling out of sight. Return
+  // still closes the keyboard.
   const inputClassName = `min-h-16 rounded-control border-2 border-border bg-surface p-4 font-tajawal ${textSizeClass('md', textScale)} text-foreground high-contrast:border-[3px]`;
 
   return (
@@ -141,6 +149,9 @@ export default function EditPhraseScreen() {
             <TextInput
               value={textEn}
               onChangeText={setTextEn}
+              multiline
+              scrollEnabled={false}
+              submitBehavior="blurAndSubmit"
               accessibilityLabel={t('editPhrase.textEn')}
               className={`${inputClassName} text-left`}
             />
@@ -151,6 +162,9 @@ export default function EditPhraseScreen() {
             <TextInput
               value={textAr}
               onChangeText={setTextAr}
+              multiline
+              scrollEnabled={false}
+              submitBehavior="blurAndSubmit"
               accessibilityLabel={t('editPhrase.textAr')}
               className={`${inputClassName} text-right`}
             />

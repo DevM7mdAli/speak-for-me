@@ -5,7 +5,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/AppText';
-import { BigButton } from '@/components/BigButton';
+import { BigButton, TILE_SIZE } from '@/components/BigButton';
 import { ManualRestartNotice, RestartOverlay } from '@/components/RestartOverlay';
 import { EMERGENCY_CATEGORY_ID } from '@/components/EmergencyStrip';
 import { seedPhraseId } from '@/data/seedFallback';
@@ -218,8 +218,9 @@ export default function HomeScreen() {
           <BigButton
             onPress={item.onPress}
             accessibilityLabel={item.a11yLabel}
-            tone={item.emphasis ? 'primary' : 'default'}
-            className={`min-h-36 flex-1 p-3 ${item.emphasis ? '' : 'border-accent/30'}`}
+            tone={item.emphasis ? 'primary' : 'tile'}
+            minSize={TILE_SIZE}
+            className="flex-1 p-3"
           >
             <View
               className={`h-16 w-16 items-center justify-center rounded-full ${item.emphasis ? 'bg-on-primary/15' : 'bg-background'}`}

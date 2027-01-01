@@ -197,7 +197,7 @@ android {
             def enableShrinkResources = findProperty('android.enableShrinkResourcesInReleaseBuilds') ?: 'false'
             shrinkResources enableShrinkResources.toBoolean()
             minifyEnabled enableMinifyInReleaseBuilds
-            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             def enablePngCrunchInRelease = findProperty('android.enablePngCrunchInReleaseBuilds') ?: 'true'
             crunchPngs enablePngCrunchInRelease.toBoolean()
         }
@@ -253,6 +253,12 @@ dependencies {
             // Animated webp support
             implementation("com.facebook.fresco:animated-webp:${expoLibs.versions.fresco.get()}")
         }
+    }
+
+    if ((findProperty('expo.useOkHttp5') ?: "") == "true") {
+        implementation("com.squareup.okhttp3:okhttp:5.5.1")
+        // `okhttp-urlconnection` must have the same version as `okhttp`
+        implementation("com.squareup.okhttp3:okhttp-urlconnection:5.5.1")
     }
 
     if (hermesEnabled.toBoolean()) {

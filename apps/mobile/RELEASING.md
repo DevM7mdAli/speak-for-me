@@ -166,7 +166,7 @@ Things the stores ask for that are not in the code.
     explicitly removed. `SYSTEM_ALERT_WINDOW` comes from the React Native
     template; it does not prompt the user.
 - **Platform minimums:** Play requires new apps to target Android 16
-  (API 36) since 31 August 2026; React Native 0.86 does. Apple requires
+  (API 36) since 31 August 2026; Expo SDK 59 targets API 37. Apple requires
   the iOS 26 SDK or newer; Xcode 27 satisfies it.
 - **Assets:** 1024×1024 icon (from `assets/images/app-icon-v3.png`),
   iPhone 6.9" screenshots plus iPad 13" (the app supports tablets),

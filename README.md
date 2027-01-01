@@ -18,7 +18,7 @@ own tooling, so the Expo app's Metro, Jest and native build setup is untouched b
 
 ```text
 apps/
-  mobile/    Expo SDK 57 app — the thing patients use
+  mobile/    Expo SDK 59 app — the thing patients use
   web/       Next.js 16 + Tailwind 4 marketing and legal site
 libs/
   brand/     Design tokens, lifted from the app's global.css
@@ -62,7 +62,7 @@ pnpm web dev
 
 ## apps/mobile
 
-Expo SDK 57, React Native 0.86, expo-router, Zustand, expo-sqlite, uniwind.
+Expo SDK 59, React Native 0.89, expo-router, Zustand, expo-sqlite, uniwind.
 
 The app is offline-first: SQLite on the device, seeded from a JSON file compiled into
 the bundle, which also serves as the fallback when the database will not open. Speech
@@ -81,8 +81,8 @@ Store releases are built and submitted with EAS, with local Xcode/Gradle scripts
 fallback. [apps/mobile/RELEASING.md](apps/mobile/RELEASING.md) has the one-time setup,
 the per-release steps for Google Play and the App Store, and the listing checklist.
 
-When adding or changing Expo APIs, check the SDK 57 documentation first:
-<https://docs.expo.dev/versions/v57.0.0/>
+When adding or changing Expo APIs, check the SDK 59 documentation first:
+<https://docs.expo.dev/versions/v59.0.0/>
 
 ## apps/web
 

@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { Image, KeyboardAvoidingView, ScrollView, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-import { File, Paths } from 'expo-file-system';
-import { randomUUID } from 'expo-crypto';
+import { File } from 'expo-file-system';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { LayoutDirection } from 'uniwind';
@@ -13,6 +12,7 @@ import { BigButton } from '@/components/BigButton';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { persistPhoto } from '@/data/files';
 import type { Phrase } from '@/data/models';
 import { phraseRepository } from '@/data/repositories';
 import { useSettings } from '@/hooks/useSettings';
@@ -20,13 +20,6 @@ import { usePhraseStore } from '@/store/phraseStore';
 import { useAppColors } from '@/theme/useAppColors';
 
 const MY_WORDS_CATEGORY_ID = 'my-words';
-
-/** Copy a picked photo out of the picker cache into permanent app storage. */
-function persistPhoto(pickedUri: string): string {
-  const destination = new File(Paths.document, `phrase-photo-${randomUUID()}.jpg`);
-  new File(pickedUri).copy(destination);
-  return destination.uri;
-}
 
 function deletePhotoQuietly(uri?: string) {
   if (!uri) return;
@@ -95,7 +88,7 @@ export default function EditPhraseScreen() {
       // more often than it looks like it should.
       let savedPhotoUri = photoUri;
       if (photoUri && photoUri !== original?.photoUri) {
-        savedPhotoUri = persistPhoto(photoUri);
+        savedPhotoUri = await persistPhoto(photoUri);
       }
 
       const input = {

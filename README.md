@@ -67,7 +67,18 @@ Expo SDK 59, React Native 0.89, expo-router, Zustand, expo-sqlite, uniwind.
 The app is offline-first: SQLite on the device, seeded from a JSON file compiled into
 the bundle, which also serves as the fallback when the database will not open. Speech
 goes through the platform TTS engine, and every failure has a named next channel —
-audio, then full-screen text, then vibration.
+audio, then full-screen text, then vibration. A phrase spoken at zero volume, or under
+Do Not Disturb, counts as a failure: the text stays up until someone closes it.
+
+Two pieces of native code support that:
+
+- `apps/mobile/modules/sound-output` reads the volume, mute and Do Not Disturb, and
+  turns the sound up. iOS has no supported call for setting the volume, so the module
+  moves the system volume slider, and the app says to use the volume buttons when the
+  level did not change. The simulator has no volume; the module explains how to fake one.
+- `patches/expo-speech@59.0.0.patch` lets Android reconnect to the speech engine after it
+  fails, updates or is installed. The package ships compiled, so `expo.autolinking` in
+  `apps/mobile/package.json` builds it from source. Renew both when upgrading Expo.
 
 Tests cover the reliability paths rather than the UI: language switching, the speech
 sequencing contract, the seed's completeness and reachability, the schema and settings

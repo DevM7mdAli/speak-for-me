@@ -15,6 +15,7 @@ import {
 import { useAppColors } from '@/theme/useAppColors';
 import { AppText } from './AppText';
 import { BigButton } from './BigButton';
+import { SoundLevelSection } from './SoundLevelSection';
 
 function statusKey(status: SpeechCapabilityStatus) {
   switch (status) {
@@ -181,7 +182,9 @@ function SpeechLanguageSection({ language }: { language: AppLanguage }) {
 
       {capability.status === 'unavailable' && (
         <AppText size="sm" weight="medium" tone="danger">
-          {t('speech.noVoiceForLanguage', { language: languageName })}
+          {capability.issue === 'engine-missing'
+            ? `${t('speech.statusEngineMissing')} ${t('speech.recheckHint')}`
+            : t('speech.noVoiceForLanguage', { language: languageName })}
         </AppText>
       )}
 
@@ -296,6 +299,8 @@ export function SpeechHealthPanel() {
 
   return (
     <View className="gap-4">
+      <SoundLevelSection />
+
       <AppText size="sm" muted>
         {t(Platform.OS === 'ios' ? 'speech.iosSilentModeHelp' : 'speech.androidVoiceHelp')}
       </AppText>

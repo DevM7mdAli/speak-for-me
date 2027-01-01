@@ -4,8 +4,11 @@ import * as Speech from 'expo-speech';
 import { create } from 'zustand';
 
 import { SPEECH_LOCALES, type AppLanguage } from '@/i18n';
+import { resolveSpeechLanguages } from '@/i18n/speechLanguage';
 import { MAX_UTTERANCE_CHARS, finishTimeoutFor } from './speechLimits';
 import { useSettingsStore } from '@/store/settingsStore';
+import { announceRecovery } from './recoveryNotice';
+import { isSilent, useSoundOutputStore } from './soundOutputStore';
 
 export type SpeechCapabilityStatus = 'checking' | 'ready' | 'degraded' | 'unavailable';
 export type PlaybackStatus = 'idle' | 'starting' | 'speaking' | 'done' | 'error';
@@ -14,7 +17,7 @@ export interface LanguageSpeechCapability {
   status: SpeechCapabilityStatus;
   voices: Speech.Voice[];
   resolvedVoiceId?: string;
-  issue?: 'check-failed' | 'selected-voice-missing' | 'no-language-voice';
+  issue?: 'check-failed' | 'selected-voice-missing' | 'no-language-voice' | 'engine-missing';
 }
 
 /** One utterance in one language. A phrase may produce more than one. */
@@ -203,6 +206,8 @@ function speakPart(
     const capability = get().capabilities[part.language];
     if (capability.status === 'unavailable') {
       settle({ spoken: false, error: 'no-language-voice' });
+      // It may be back already. Looking now means "Try again" can work.
+      void get().checkCapabilities();
       return;
     }
 
@@ -313,6 +318,13 @@ export const useSpeechStore = create<SpeechState>((set, get) => ({
           const selectedId = preferredVoiceId[language];
           const selectedVoice = voices.find((voice) => voice.identifier === selectedId);
 
+          // No voice in any language means the engine did not answer, as it
+          // does while updating. That says nothing about which voices are
+          // installed, so the caregiver's choice and sound check are kept.
+          if (allVoices.length === 0) {
+            return { status: 'unavailable', voices, issue: 'engine-missing' };
+          }
+
           if (voices.length === 0) {
             if (selectedId) {
               preferredVoiceId[language] = undefined;
@@ -356,7 +368,16 @@ export const useSpeechStore = create<SpeechState>((set, get) => ({
           });
         }
 
+        const before = get();
         set({ capabilities, lastCheckedAt: new Date().toISOString() });
+
+        const recovered = resolveSpeechLanguages(settings.language, settings).some(
+          (language) =>
+            capabilities[language].status === 'ready' &&
+            (before.capabilities[language].status === 'unavailable' ||
+              before.capabilities[language].issue === 'check-failed'),
+        );
+        if (recovered) announceRecovery('speech');
       } catch {
         set((state) => ({
           capabilities: {
@@ -379,6 +400,7 @@ export const useSpeechStore = create<SpeechState>((set, get) => ({
     clearPlaybackTimers();
 
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+    useSoundOutputStore.getState().read();
 
     const usable = parts
       .map((part) => ({ ...part, text: part.text.trim() }))
@@ -455,6 +477,13 @@ export const useSpeechStore = create<SpeechState>((set, get) => ({
       // Only now is this a failure. A missing Arabic voice must not stop
       // the English half being heard.
       fail(lastError);
+      return false;
+    }
+
+    // The engine finishes a phrase just as happily with the volume at zero.
+    // Nobody heard it, so the screen has to stay up as the only channel.
+    if (isSilent(useSoundOutputStore.getState().read())) {
+      fail('sound-off');
       return false;
     }
 

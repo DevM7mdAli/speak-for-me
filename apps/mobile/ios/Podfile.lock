@@ -2495,6 +2495,8 @@ PODS:
     - Yoga
   - SocketRocket (0.7.1):
     - ReactNativeDependencies
+  - SoundOutput (1.0.0):
+    - ExpoModulesCore
   - Yoga (0.0.0):
     - React-Core-prebuilt
 
@@ -2528,9 +2530,9 @@ DEPENDENCIES:
   - "ExpoModulesWorklets (from `../../../node_modules/.pnpm/expo-modules-core@59.0.6_react-native-worklets@0.14.1_@babel+core@7.29.7_@react-native+_339a4f4e5cb819ca55a009b487161f08/node_modules/expo-modules-core/ExpoModulesWorklets.podspec`)"
   - "ExpoModulesWorkletsAdapter (from `../../../node_modules/.pnpm/expo-modules-core@59.0.6_react-native-worklets@0.14.1_@babel+core@7.29.7_@react-native+_339a4f4e5cb819ca55a009b487161f08/node_modules/expo-modules-core`)"
   - "ExpoObserveInterface (from `../../../node_modules/.pnpm/expo-observe-interface@59.0.1_expo@59.0.7/node_modules/expo-observe-interface/ios/ExpoObserveInterface.podspec`)"
-  - "ExpoRouter (from `../../../node_modules/.pnpm/expo-router@59.0.7_e43b50ca80f388e052731dfbedd82805/node_modules/expo-router/ios`)"
+  - "ExpoRouter (from `../../../node_modules/.pnpm/expo-router@59.0.7_1d93eb5d986351b1462f5c8bf2dd0798/node_modules/expo-router/ios`)"
   - "ExpoSharing (from `../../../node_modules/.pnpm/expo-sharing@59.0.4_expo@59.0.7_react-native@0.89.1_@babel+core@7.29.7_@react-native+me_b52a28beaa89d23cbd97b0dffd296b64/node_modules/expo-sharing/ios`)"
-  - "ExpoSpeech (from `../../../node_modules/.pnpm/expo-speech@59.0.0_expo@59.0.7/node_modules/expo-speech/ios`)"
+  - "ExpoSpeech (from `../../../node_modules/.pnpm/expo-speech@59.0.0_patch_hash=af9e83a5547ff08054e93f2e0c72588f35826c47d361feaef5275c0b27c8fc81_expo@59.0.7/node_modules/expo-speech/ios`)"
   - "ExpoSplashScreen (from `../../../node_modules/.pnpm/expo-splash-screen@59.0.5_expo@59.0.7_typescript@6.0.3/node_modules/expo-splash-screen/ios`)"
   - "ExpoSQLite (from `../../../node_modules/.pnpm/expo-sqlite@59.0.3_expo@59.0.7_react-native@0.89.1_@babel+core@7.29.7_@react-native+met_39447ad67828cf801a897efe5aa30b07/node_modules/expo-sqlite/ios`)"
   - "ExpoStatusBar (from `../../../node_modules/.pnpm/expo-status-bar@59.0.0_expo@59.0.7_react-native@0.89.1_@babel+core@7.29.7_@react-native_127cea4ae56be39a50ee3f7b20a2ede7/node_modules/expo-status-bar/ios`)"
@@ -2630,6 +2632,7 @@ DEPENDENCIES:
   - "RNScreens (from `../../../node_modules/.pnpm/react-native-screens@4.31.0_react-native@0.89.1_@babel+core@7.29.7_@react-native+metro-_c9cbce40d028f3514413ec0310800df3/node_modules/react-native-screens`)"
   - "RNWorklets (from `../../../node_modules/.pnpm/react-native-worklets@0.14.1_@babel+core@7.29.7_@react-native+metro-config@0.89.1_@babe_936ec31677c654ee9f2523dda6a2408e/node_modules/react-native-worklets`)"
   - SocketRocket (from `build/rndeps-facades/SocketRocket`)
+  - SoundOutput (from `../modules/sound-output/ios`)
   - Yoga (from `build/rncore-facades/Yoga`)
 
 SPEC REPOS:
@@ -2696,11 +2699,11 @@ EXTERNAL SOURCES:
   ExpoObserveInterface:
     :podspec: "../../../node_modules/.pnpm/expo-observe-interface@59.0.1_expo@59.0.7/node_modules/expo-observe-interface/ios/ExpoObserveInterface.podspec"
   ExpoRouter:
-    :path: "../../../node_modules/.pnpm/expo-router@59.0.7_e43b50ca80f388e052731dfbedd82805/node_modules/expo-router/ios"
+    :path: "../../../node_modules/.pnpm/expo-router@59.0.7_1d93eb5d986351b1462f5c8bf2dd0798/node_modules/expo-router/ios"
   ExpoSharing:
     :path: "../../../node_modules/.pnpm/expo-sharing@59.0.4_expo@59.0.7_react-native@0.89.1_@babel+core@7.29.7_@react-native+me_b52a28beaa89d23cbd97b0dffd296b64/node_modules/expo-sharing/ios"
   ExpoSpeech:
-    :path: "../../../node_modules/.pnpm/expo-speech@59.0.0_expo@59.0.7/node_modules/expo-speech/ios"
+    :path: "../../../node_modules/.pnpm/expo-speech@59.0.0_patch_hash=af9e83a5547ff08054e93f2e0c72588f35826c47d361feaef5275c0b27c8fc81_expo@59.0.7/node_modules/expo-speech/ios"
   ExpoSplashScreen:
     :path: "../../../node_modules/.pnpm/expo-splash-screen@59.0.5_expo@59.0.7_typescript@6.0.3/node_modules/expo-splash-screen/ios"
   ExpoSQLite:
@@ -2898,6 +2901,8 @@ EXTERNAL SOURCES:
     :path: "../../../node_modules/.pnpm/react-native-worklets@0.14.1_@babel+core@7.29.7_@react-native+metro-config@0.89.1_@babe_936ec31677c654ee9f2523dda6a2408e/node_modules/react-native-worklets"
   SocketRocket:
     :path: build/rndeps-facades/SocketRocket
+  SoundOutput:
+    :path: "../modules/sound-output/ios"
   Yoga:
     :path: build/rncore-facades/Yoga
 
@@ -3033,6 +3038,7 @@ SPEC CHECKSUMS:
   RNScreens: e279d6081c01fe6ee921a5a88d8bb11fffedf3e8
   RNWorklets: 873e171b8eb2252a083a4549513de6e7f3c9cce9
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
+  SoundOutput: 7e8b33edcdb3bb99285ae195005bd727203eb176
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
 PODFILE CHECKSUM: 507145a87b88830bda78dc14940623f9304d203a

@@ -1,0 +1,11 @@
+{
+  "products": [
+    {
+      "name": "SoundOutput",
+      "podName": "SoundOutput",
+      "sourceOnly": true,
+      "platforms": ["iOS(\"16.4\")"],
+      "targets": [{ "type": "swift", "name": "SoundOutput", "path": "ios" }]
+    }
+  ]
+}

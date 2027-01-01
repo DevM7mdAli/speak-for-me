@@ -21,6 +21,8 @@ for when EAS is unavailable.
 | `plugins/withAndroidTextBounds.js` | Stops Android 15 and later dropping the last word of an Arabic phrase |
 | `plugins/withAndroidFirstLaunchDirection.js` | Opens right-to-left on the first launch of an Arabic phone, without a restart notice |
 | `plugins/withPodResourceBundleDeploymentTarget.js` | Raises pod resource bundles (ReachabilitySwift, from expo-updates) to a deployment target Xcode 27 accepts |
+| `modules/sound-output` | Reads the volume, mute and Do Not Disturb, and turns the sound up |
+| `../../patches/expo-speech@59.0.0.patch` | Lets Android speech reconnect after the engine fails or updates; needs `expo.autolinking` in `package.json` |
 | `credentials/android/upload-keystore.jks` | Play upload key (secret, backed up by you) |
 | `credentials/android/keystore.properties` | Its `storeFile`, `storePassword`, `keyAlias`, `keyPassword` |
 | `scripts/release-setup.sh` | One-time wizard: tools, Apple and Google accounts, upload key |

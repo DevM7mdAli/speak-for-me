@@ -1,6 +1,7 @@
 import type { AppSettings } from '@/data/models';
 import type { AppLanguage } from '@/i18n';
 import { resolveSpeechLanguages } from '@/i18n/speechLanguage';
+import type { SoundStatus } from './soundOutputStore';
 import type { LanguageSpeechCapability } from './speechStore';
 
 export interface ReadinessItem {
@@ -35,6 +36,7 @@ export interface BedsideReadiness {
 export function bedsideReadiness(
   settings: AppSettings,
   capabilities: Record<AppLanguage, LanguageSpeechCapability>,
+  sound: SoundStatus = 'unknown',
 ): BedsideReadiness {
   const items: ReadinessItem[] = [
     {
@@ -43,6 +45,12 @@ export function bedsideReadiness(
       done: Boolean(settings.caregiverPinHash),
     },
   ];
+
+  // Left out when the level cannot be read, so the panel lists it with the
+  // things a person has to check instead of claiming either way.
+  if (sound !== 'unknown') {
+    items.push({ id: 'volume', labelKey: 'readiness.volume', done: sound === 'ok' });
+  }
 
   // Only the languages this device will actually speak matter. A missing
   // Arabic voice is irrelevant on a phone set to speak English.

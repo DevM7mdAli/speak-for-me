@@ -87,5 +87,14 @@
     "collectCoverageFrom": [
       "src/**/*.{ts,tsx}"
     ]
+  },
+  "expo": {
+    "autolinking": {
+      "android": {
+        "buildFromSource": [
+          "expo-speech"
+        ]
+      }
+    }
   }
 }
